@@ -103,7 +103,7 @@ nav.tabs a[aria-current]{color:var(--tq);font-weight:800}
    <div class="tools"><button id="fsm" aria-label="تصغير الخط"><span class="tg">أ-</span></button><button id="fsp" aria-label="تكبير الخط"><span class="tg">أ+</span></button><button id="thm" aria-label="الوضع الليلي"><svg class="tg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><g class="moon"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path class="tw" d="M17 4.5v3M15.5 6h3" stroke-width="1.6"/></g><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button><button id="srbtn" aria-label="بحث"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><g class="tg"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></g></svg></button><a id="srcbtn" href="#sources" aria-label="المصادر"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><g class="tg"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path class="door" d="M9 21v-6h6v6"/></g></svg></a></div>
   </div>
   <div class="hero"><blockquote>﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ۝٢٨ ﴾</blockquote><cite>سورة الرعد، الآية ٢٨ · <span id="hijri"></span></cite>
-   <div class="player"><span class="rring"><button class="radio" id="rbtn" aria-pressed="false" aria-label="تشغيل أو إيقاف إذاعة القرآن الكريم"><span class="rplay"><span class="ico" id="rico"></span></span><span class="rtxt"><span class="rtop"><span class="live"><i></i>مباشر</span><span id="rlbl">اضغط للاستماع</span></span><b class="rname">إذاعة القرآن الكريم من القاهرة</b></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button></span>
+   <div class="player"><span class="rring"><button class="radio" id="rbtn" aria-pressed="false" aria-label="تشغيل أو إيقاف إذاعة القرآن الكريم"><span class="rplay"><span class="ico" id="rico"></span></span><span class="rtxt"><b class="rname">إذاعة القرآن الكريم</b><span class="rsub"><span class="live2"><i></i>مباشر · القاهرة</span><span class="rdot" aria-hidden="true">|</span><span id="rlbl">اضغط للاستماع</span></span></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button></span>
       <a class="rfall" id="rfall" href="https://misrquran.gov.eg" target="_blank" rel="noopener" hidden>تعذّر التشغيل، افتح موقع الإذاعة</a></div>
  <button class="qrbtn" id="qropen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/></svg><span>تلاوات قرّاء مصر</span><small>المنشاوي · عبد الباسط · الحصري · مصطفى إسماعيل</small></button><a class="mbar" href="#mood" hidden><span class="mbi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span class="mbt"><b>إزيك النهارده؟</b><small>اختار حالتك، ونختارلك آيات وأدعية تناسبك</small></span><span class="mba" aria-hidden="true">‹</span></a></div>
  </div>
@@ -710,6 +710,35 @@ main.wrap{padding-top:34px;padding-bottom:48px}
 :root.still .lgx *,:root.still .rring::before,:root.still .radio::after,:root.still .radio::before,:root.still .rplay::before,:root.still .rplay::after,:root.still .ico svg,:root.still .eq i,:root.still .live i,:root.still .tools *,:root.still .tools>*,:root.still .rcur,:root.still .reel svg,:root.still .inb img,:root.still .inb .go svg{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){.lgx *,.rring::before{animation:none!important}}
 </style>
+<style>
+/* ===== تنسيق الأزرار العلوية والعنوان وزر الإذاعة ===== */
+.hd{padding-top:18px!important;align-items:center!important}
+.hd h1{line-height:1.55!important;padding-top:4px;overflow:visible}
+.ttl{overflow:visible}
+.ptchip{display:none!important}
+@media (max-width:600px){.gsub{display:none}#greet{font-size:14px!important}}
+@media (max-width:600px){.tools #fsm{display:none!important}}
+.tools{align-items:center;align-self:center;flex:none!important}
+.tools button,.tools a,#srcbtn,#srbtn{flex:none;box-sizing:border-box;width:40px!important;height:40px!important;min-height:0!important;padding:0!important;margin:0;display:grid!important;place-items:center!important;line-height:1}
+.tools svg{display:block;margin:auto}
+.tools .tg{display:grid!important;place-items:center;line-height:1}
+#fsm .tg,#fsp .tg{font:800 16px/1 Tajawal,sans-serif;direction:ltr}
+.rring .radio{min-height:76px!important;padding:10px 14px!important;gap:14px!important;align-items:center!important}
+.rtxt{display:flex!important;flex-direction:column;justify-content:center;gap:5px;min-width:0;flex:1}
+.rtop,.radio .live{display:none!important}
+.rname{font:800 17px/1.3 Tajawal,sans-serif!important;color:#fff!important;-webkit-text-fill-color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0!important;text-align:start!important}
+.rsub{display:flex;align-items:center;gap:7px;font:500 13px/1.4 Tajawal,sans-serif;color:#cfe6ea;white-space:nowrap;min-width:0}
+.live2{display:inline-flex;align-items:center;gap:6px;color:#ff9e94;font-weight:800;flex:none}
+.live2 i{position:relative;width:8px;height:8px;border-radius:50%;background:#ff5a4f;flex:none}
+.live2 i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#ff5a4f;animation:lvp 1.6s ease-out infinite}
+@keyframes lvp{0%{transform:scale(1);opacity:.75}100%{transform:scale(2.6);opacity:0}}
+.rdot{opacity:.35;flex:none}
+#rlbl{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.radio[data-st=on] #rlbl{color:#9ff0e6;font-weight:700}
+.radio[data-st=on] .live2{color:#ffb3ab}
+:root.still .live2 i::after{animation-play-state:paused}
+@media (max-width:360px){.rname{font-size:15.5px!important}.rsub{font-size:12px}.rring .radio{gap:10px!important;padding:10px!important}}
+</style>
 <script src="hls.min.js"></script>
 <script>
 /* ===== ملتقط الأخطاء: يظهر رسالة واضحة بدل ما التطبيق يقف ===== */
@@ -1297,7 +1326,7 @@ try{
 try{
  const autoTheme=()=>{if(S.get('theme',null))return;root.dataset.theme=isNight()?'dark':'light';try{thSync()}catch(x){}};
  autoTheme();setInterval(autoTheme,60000);
- document.getElementById('greet').textContent=(isNight()?'مساء الخير':'صباح الخير')+' · أذكار وحكم وقصص تطمئن بها القلوب';
+ document.getElementById('greet').innerHTML=(isNight()?'مساء الخير':'صباح الخير')+'<span class="gsub"> · أذكار وحكم وقصص تطمئن بها القلوب</span>';
 }catch(e){reportErr(e)}
 
 /* ---------- التقويم الهجري والمناسبات ---------- */
