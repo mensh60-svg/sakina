@@ -1272,7 +1272,7 @@ function ptCalc(date,lat,lng){
  for(let i=0;i<2;i++){const f=x=>x/24;t={fajr:ang(19.5,f(t.fajr),1),sunrise:ang(.833,f(t.sunrise),1),dhuhr:mid(f(t.dhuhr)),asr:asr(f(t.asr)),maghrib:ang(.833,f(t.maghrib)),isha:ang(17.5,f(t.isha))}}
  const o={};for(const k in t){o[k]=Math.round((fh(t[k]+tz-lng/15))*60)}o.dhuhr+=1;return o}
 const PTN={fajr:'الفجر',sunrise:'الشروق',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
-function ptLoc(){return S.get('ploc',{n:'القاهرة',lat:30.0444,lng:31.2357})}
+const KEYP='sakina:';function ptLoc(){const C={n:'القاهرة',lat:30.0444,lng:31.2357};let l=null;try{l=S.get('ploc',null)}catch(e){}return l&&isFinite(l.lat)&&isFinite(l.lng)&&Math.abs(l.lat)<=66?l:C}
 function ptToday(dt){const l=ptLoc();return ptCalc(dt||new Date(),l.lat,l.lng)}
 function nowMin(){const n=new Date();return n.getHours()*60+n.getMinutes()}
 function hm(m){m=((m%1440)+1440)%1440;let h=Math.floor(m/60),mm=m%60;const pm=h>=12;h=h%12||12;return ar(h)+':'+ar(String(mm).padStart(2,'0'))+' '+(pm?'م':'ص')}
@@ -1288,7 +1288,7 @@ try{
   box.innerHTML=`<div class="pth"><div><div class="ptk">مواقيت الصلاة · ${l.n}</div><b>${PTN[nx.k]} بعد <span class="ptc">${ar(h)}:${ar(String(mi).padStart(2,'0'))}:${ar(String(se).padStart(2,'0'))}</span></b></div><button class="ghost" id="ptloc">${l.n==='القاهرة'?'استخدم موقعي':'القاهرة'}</button></div><div class="ptg">${Object.keys(PTN).map(k=>`<div class="${k===nx.k?'on':''}"><small>${PTN[k]}</small><b>${hm(p[k])}</b></div>`).join('')}</div><p class="ptn">محسوبة بطريقة الهيئة المصرية العامة للمساحة، وقد تختلف دقيقة أو اثنتين عن التقويم الرسمي.</p>`;
   const chip=document.getElementById('ptchip');if(chip)chip.innerHTML=`<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>${PTN[nx.k]} ${hm(nx.at)}`}
  drawPT();let ptSig='';setInterval(()=>{const nx=ptNext(),sig=nx.k+nx.at+ptLoc().n;if(sig!==ptSig){ptSig=sig;drawPT();return}if(!document.getElementById('v-wisdom').classList.contains('on')||document.hidden)return;const c=box&&box.querySelector('.ptc');if(c){const left=Math.max(0,Math.round(nx.left*60)),h=Math.floor(left/3600),mi=Math.floor(left%3600/60),se=left%60;c.textContent=ar(h)+':'+ar(String(mi).padStart(2,'0'))+':'+ar(String(se).padStart(2,'0'))}},1000);
- box&&box.addEventListener('click',e=>{if(e.target.id!=='ptloc')return;const l=ptLoc();if(l.n!=='القاهرة'){S.set('ploc',null);drawPT();return}
+ box&&box.addEventListener('click',e=>{if(e.target.id!=='ptloc')return;const l=ptLoc();if(l.n!=='القاهرة'){try{localStorage.removeItem(KEYP+'ploc')}catch(x){}drawPT();return}
   if(!navigator.geolocation){e.target.textContent='غير متاح';return}e.target.textContent='جارٍ التحديد…';
   navigator.geolocation.getCurrentPosition(pos=>{S.set('ploc',{n:'موقعك',lat:+pos.coords.latitude.toFixed(3),lng:+pos.coords.longitude.toFixed(3)});drawPT()},()=>{e.target.textContent='تعذّر التحديد';setTimeout(drawPT,1800)},{timeout:10000,maximumAge:864e5})});
 }catch(e){reportErr(e)}
