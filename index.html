@@ -64,7 +64,7 @@ nav.tabs a[aria-current]{color:var(--tq);font-weight:800}
    <div class="tools"><button id="fsm" aria-label="تصغير الخط">أ-</button><button id="fsp" aria-label="تكبير الخط">أ+</button><button id="thm" aria-label="الوضع الليلي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button><a id="srcbtn" href="#sources" aria-label="المصادر"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></a></div>
   </div>
   <div class="hero"><blockquote>﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ۝٢٨ ﴾</blockquote><cite>سورة الرعد، الآية ٢٨ · <span id="hijri"></span></cite>
-   <div class="player"><button class="radio" id="rbtn" aria-pressed="false"><span class="dot"></span><span class="ico" id="rico">▶</span><span><b>بث مباشر</b> <span id="rlbl">إذاعة القرآن الكريم من القاهرة</span></span></button>
+   <div class="player"><button class="radio" id="rbtn" aria-pressed="false" aria-label="تشغيل أو إيقاف إذاعة القرآن الكريم"><span class="rplay"><span class="ico" id="rico"></span></span><span class="rtxt"><span class="rtop"><span class="live"><i></i>مباشر</span><span id="rlbl">اضغط للاستماع</span></span><b class="rname">إذاعة القرآن الكريم من القاهرة</b></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
       <a class="rfall" id="rfall" href="https://misrquran.gov.eg" target="_blank" rel="noopener" hidden>تعذّر التشغيل، افتح موقع الإذاعة</a></div></div>
  </div>
 </header>
@@ -319,6 +319,37 @@ main.wrap{padding-top:34px;padding-bottom:48px}
 }
 @media(max-width:360px){.hd h1{font-size:24px}.logo{width:36px;height:36px}.tools button,.tools a,#srcbtn{width:40px;height:40px}}
 </style>
+<style>
+/* ===== زر البث المباشر ===== */
+.radio{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:min(100%,480px);min-height:72px;padding:12px 14px 12px 18px;border-radius:22px;background:linear-gradient(135deg,#ffffff24,#ffffff0d);border:1px solid #ffffff38;color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 10px 30px #0a1f3355;transition:background .3s,border-color .3s,transform .15s}
+.radio:hover{background:linear-gradient(135deg,#ffffff30,#ffffff14)}
+.radio:active{transform:scale(.985)}
+.radio:focus-visible{outline:3px solid #f6c08a;outline-offset:3px}
+.radio[aria-pressed=true]{background:linear-gradient(135deg,#2fb7ad40,#ffffff12);border-color:#3cc7bd99}
+.rplay{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#f6c08a;color:#173f5f;box-shadow:0 6px 18px #0005,inset 0 -3px 0 #0000001f;transition:background .3s}
+.radio[aria-pressed=true] .rplay{background:#fff}
+.ico{display:grid;place-items:center;width:auto;height:auto;background:none;border-radius:0}
+.ico svg{width:22px;height:22px}
+.radio[data-st=off] .ico svg,.radio[data-st=paused] .ico svg,.radio[data-st=tap] .ico svg{margin-inline-end:-3px}
+.spin{width:22px;height:22px;border:3px solid #173f5f33;border-top-color:#173f5f;border-radius:50%;animation:rsp .8s linear infinite}
+.rtxt{flex:1;min-width:0;display:grid;gap:3px;text-align:start}
+.rtop{display:flex;align-items:center;gap:8px;font-size:13px;color:#cfe6ea;font-weight:500}
+.live{display:inline-flex;align-items:center;gap:5px;background:#e53935;color:#fff;font-weight:800;font-size:11.5px;letter-spacing:.2px;padding:2px 9px 2px 8px;border-radius:20px}
+.live i{width:6px;height:6px;border-radius:50%;background:#fff}
+.radio[aria-pressed=true] .live i{animation:rbl 1.2s ease-in-out infinite}
+.radio .rname{font:700 17px/1.35 "Tajawal",system-ui,sans-serif;color:#fff}
+.eq{flex:none;display:flex;align-items:flex-end;gap:3px;height:26px;padding-inline-start:2px;opacity:.3;transition:opacity .3s}
+.eq i{width:4px;height:28%;background:#3cc7bd;border-radius:3px}
+.radio[aria-pressed=true] .eq{opacity:1}
+.radio[data-st=on] .eq i{animation:req 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.55s!important}.eq i:nth-child(3){animation-delay:-.25s!important}.eq i:nth-child(4){animation-delay:-.75s!important}.eq i:nth-child(5){animation-delay:-.4s!important}
+@keyframes req{0%,100%{height:22%}50%{height:100%}}
+@keyframes rbl{50%{opacity:.25}}
+@keyframes rsp{to{transform:rotate(360deg)}}
+.player{margin-top:16px}
+@media(max-width:600px){.radio{width:100%;min-height:68px;gap:12px;padding:10px 12px 10px 14px;border-radius:20px}.rplay{width:48px;height:48px}.radio .rname{font-size:15.5px}.eq{height:22px}}
+@media (prefers-reduced-motion:reduce){.radio[data-st=on] .eq i{height:60%}}
+</style>
 <script src="hls.min.js"></script>
 <script>
 {
@@ -539,7 +570,9 @@ const rbtn=document.getElementById('rbtn'),rico=document.getElementById('rico'),
 const UA=navigator.userAgent,isApple=/iP(hone|ad|od)/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||(/Safari\//.test(UA)&&!/Chrome|Chromium|CriOS|Android|Edg/.test(UA));
 const el=document.createElement('audio');el.setAttribute('playsinline','');el.setAttribute('webkit-playsinline','');el.preload='none';el.hidden=true;document.body.appendChild(el);
 let au=null,hls=null,vol=1,sess=0,waitG=null,wantOn=false,retry=0,lastT=0,lastMove=0;
-const ui=st=>{const on=st==='on'||st==='load';rbtn.setAttribute('aria-pressed',on);rico.textContent=on?'❚❚':'▶';rlbl.textContent=st==='load'?'جارٍ الاتصال…':st==='on'?'يُبث الآن · اضغط للإيقاف':st==='tap'?'المس الشاشة لبدء البث':st==='paused'?'توقف مؤقتًا · اضغط للاستئناف':'إذاعة القرآن الكريم من القاهرة'};
+const IC={play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.2" height="14" rx="1.3"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.3"/></svg>',load:'<span class="spin"></span>'};
+const ui=st=>{const on=st==='on'||st==='load';rbtn.setAttribute('aria-pressed',on);rbtn.dataset.st=st;rico.innerHTML=st==='load'?IC.load:st==='on'?IC.pause:IC.play;rlbl.textContent=st==='load'?'جارٍ الاتصال…':st==='on'?'يُبث الآن':st==='tap'?'المس الشاشة للبدء':st==='paused'?'متوقف مؤقتًا':'اضغط للاستماع'};
+ui('off');
 const ms=st=>{try{navigator.mediaSession.playbackState=st}catch(x){}};
 function clearWait(){if(waitG){removeEventListener('pointerdown',waitG,true);removeEventListener('keydown',waitG,true);waitG=null}}
 function teardown(){if(hls){hls.destroy();hls=null}el.onpause=el.onplaying=el.onerror=null;el.pause();el.removeAttribute('src');try{el.load()}catch(x){}au=null}
