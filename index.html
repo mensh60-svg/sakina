@@ -98,12 +98,12 @@ nav.tabs a[aria-current]{color:var(--tq);font-weight:800}
  <svg class="pat" aria-hidden="true"><defs><pattern id="st" width="72" height="72" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="1.4"><rect x="16" y="16" width="40" height="40"/><rect x="16" y="16" width="40" height="40" transform="rotate(45 36 36)"/><circle cx="36" cy="36" r="9"/><path d="M0 0L16 16M72 0L56 16M0 72L16 56M72 72L56 56"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#st)"/></svg>
  <div class="wrap">
   <div class="hd">
-   <svg class="logo" viewBox="0 0 64 64" aria-hidden="true" overflow="visible"><defs><radialGradient id="lg" cx="50%" cy="41%" r="74%"><stop offset="0" stop-color="#225d8a"/><stop offset="1" stop-color="#0d263d"/></radialGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><circle class="lh" cx="32" cy="32" r="17" fill="none" stroke="#3cc7bd" stroke-width="1.2"/><g class="ls" fill="#2fb7ad"><rect x="18.7" y="18.7" width="26.6" height="26.6"/><rect x="18.7" y="18.7" width="26.6" height="26.6" transform="rotate(45 32 32)"/></g><circle cx="32" cy="32" r="11" fill="#163f5f" stroke="#fff" stroke-width=".7"/><g class="lc"><circle cx="31.4" cy="32" r="7.4" fill="#f6c08a"/><circle cx="34.4" cy="29.9" r="6.5" fill="#163f5f"/></g><path class="lt" d="M35.2 26.6l.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z" fill="#f6c08a"/><g fill="#fff"><circle class="lsp" cx="10" cy="12" r="1"/><circle class="lsp" cx="54" cy="16" r=".8"/><circle class="lsp" cx="52" cy="52" r="1"/><circle class="lsp" cx="12" cy="50" r=".7"/></g></svg>
+   <span class="logo lgx" aria-hidden="true"><i class="lglow"></i><svg class="l0" viewBox="0 0 64 64"><defs><radialGradient id="lg" cx="50%" cy="41%" r="74%"><stop offset="0" stop-color="#225d8a"/><stop offset="1" stop-color="#0d263d"/></radialGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/></svg><svg class="l1" viewBox="0 0 64 64"><g fill="#2fb7ad"><rect x="18.7" y="18.7" width="26.6" height="26.6"/><rect x="18.7" y="18.7" width="26.6" height="26.6" transform="rotate(45 32 32)"/></g></svg><i class="lring"></i><svg class="l2" viewBox="0 0 64 64"><circle cx="32" cy="32" r="11" fill="#163f5f" stroke="#fff" stroke-width=".7"/></svg><svg class="l3" viewBox="0 0 64 64"><circle cx="31.4" cy="32" r="7.4" fill="#f6c08a"/><circle cx="34.4" cy="29.9" r="6.5" fill="#163f5f"/><path d="M35.2 26.6l.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z" fill="#f6c08a"/></svg><i class="lsp" style="left:15.6%;top:18.7%"></i><i class="lsp" style="left:84%;top:25%"></i><i class="lsp" style="left:81%;top:81%"></i><i class="lsp" style="left:18.7%;top:78%"></i></span>
    <div class="ttl"><h1>سَكينة</h1><p id="greet">أذكار وحكم وقصص تطمئن بها القلوب</p><a class="ptchip" id="ptchip" href="#wisdom"></a></div>
    <div class="tools"><button id="fsm" aria-label="تصغير الخط"><span class="tg">أ-</span></button><button id="fsp" aria-label="تكبير الخط"><span class="tg">أ+</span></button><button id="thm" aria-label="الوضع الليلي"><svg class="tg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><g class="moon"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path class="tw" d="M17 4.5v3M15.5 6h3" stroke-width="1.6"/></g><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button><button id="srbtn" aria-label="بحث"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><g class="tg"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></g></svg></button><a id="srcbtn" href="#sources" aria-label="المصادر"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><g class="tg"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path class="door" d="M9 21v-6h6v6"/></g></svg></a></div>
   </div>
   <div class="hero"><blockquote>﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ۝٢٨ ﴾</blockquote><cite>سورة الرعد، الآية ٢٨ · <span id="hijri"></span></cite>
-   <div class="player"><button class="radio" id="rbtn" aria-pressed="false" aria-label="تشغيل أو إيقاف إذاعة القرآن الكريم"><span class="rplay"><span class="ico" id="rico"></span></span><span class="rtxt"><span class="rtop"><span class="live"><i></i>مباشر</span><span id="rlbl">اضغط للاستماع</span></span><b class="rname">إذاعة القرآن الكريم من القاهرة</b></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
+   <div class="player"><span class="rring"><button class="radio" id="rbtn" aria-pressed="false" aria-label="تشغيل أو إيقاف إذاعة القرآن الكريم"><span class="rplay"><span class="ico" id="rico"></span></span><span class="rtxt"><span class="rtop"><span class="live"><i></i>مباشر</span><span id="rlbl">اضغط للاستماع</span></span><b class="rname">إذاعة القرآن الكريم من القاهرة</b></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button></span>
       <a class="rfall" id="rfall" href="https://misrquran.gov.eg" target="_blank" rel="noopener" hidden>تعذّر التشغيل، افتح موقع الإذاعة</a></div>
  <button class="qrbtn" id="qropen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/></svg><span>تلاوات قرّاء مصر</span><small>المنشاوي · عبد الباسط · الحصري · مصطفى إسماعيل</small></button><a class="mbar" href="#mood" hidden><span class="mbi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span class="mbt"><b>إزيك النهارده؟</b><small>اختار حالتك، ونختارلك آيات وأدعية تناسبك</small></span><span class="mba" aria-hidden="true">‹</span></a></div>
  </div>
@@ -672,6 +672,44 @@ main.wrap{padding-top:34px;padding-bottom:48px}
 .obd{display:flex;justify-content:center;gap:6px;margin:16px 0}.obd i{width:8px;height:8px;border-radius:99px;background:var(--line)}.obd i.on{width:22px;background:var(--tq)}
 .obb{display:grid;grid-template-columns:2fr 1fr;gap:8px}
 </style>
+<style>
+/* ===== أداء: حركات خفيفة على كرت الشاشة بدل إعادة الرسم ===== */
+.logo.lgx{position:relative;display:block;overflow:visible;border-radius:28%;animation:lgin 1s cubic-bezier(.2,1.5,.4,1) both!important;filter:none!important}
+.lgx>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lgx .l1{animation:lgspin2 24s linear infinite}
+.lgx .l3{transform-origin:49% 50%;animation:lgsway2 6s ease-in-out infinite}
+.lgx .lring{position:absolute;left:23%;top:23%;width:54%;height:54%;border-radius:50%;border:1.5px solid #3cc7bd;opacity:0;animation:lgring2 4s ease-out 1s infinite}
+.lgx .lglow{position:absolute;inset:-18%;border-radius:40%;background:radial-gradient(circle,#3cc7bd99,transparent 62%);opacity:.2;animation:lgglow2 4s ease-in-out 1s infinite}
+.lgx .lsp{position:absolute;width:3px;height:3px;margin:-1.5px;border-radius:50%;background:#fff;opacity:0;animation:lgsp2 3.2s ease-in-out infinite}
+.lgx .lsp:nth-of-type(2){animation-delay:.8s}.lgx .lsp:nth-of-type(3){animation-delay:1.6s}.lgx .lsp:nth-of-type(4){animation-delay:2.4s}
+@keyframes lgspin2{to{transform:rotate(360deg)}}
+@keyframes lgsway2{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes lgring2{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(1.55)}}
+@keyframes lgglow2{0%,100%{opacity:.15}50%{opacity:.75}}
+@keyframes lgsp2{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.3)}}
+.rring{position:relative;display:block;flex:1 1 100%;width:100%;border-radius:25px;padding:1.5px;overflow:hidden;isolation:isolate}
+.rring::before{content:"";position:absolute;left:-50%;right:-50%;top:50%;aspect-ratio:1;translate:0 -50%;background:conic-gradient(#3cc7bd,#f3c969 25%,#ffffff40 45%,#3cc7bd 70%,#f3c969 85%,#3cc7bd);animation:rspin2 7s linear infinite;z-index:-1}
+.rring:has(.radio[aria-pressed=true])::before{animation-duration:3s}
+@keyframes rspin2{to{transform:rotate(360deg)}}
+.rring .radio{display:flex!important;width:100%;margin:0!important;border:0!important;border-radius:24px!important;animation:none!important;background:linear-gradient(135deg,#1f5479,#12344f 60%,#0f2c44)!important}
+.rring .radio[aria-pressed=true]{background:linear-gradient(135deg,#17615f,#124a5a 55%,#0f2c44)!important}
+.radio::after{background:linear-gradient(105deg,transparent 35%,#ffffff1c 50%,transparent 65%)!important;background-size:100% 100%!important;animation:rsh2 5s ease-in-out infinite!important}
+@keyframes rsh2{0%,60%{transform:translateX(120%)}100%{transform:translateX(-120%)}}
+.rplay::after{box-shadow:none!important;border:2px solid #f3c969;opacity:0;animation:rhalo2 2.4s ease-out infinite!important}
+.radio[data-st=on] .rplay::after{border-color:#3cc7bd;animation-duration:1.6s!important}
+.radio[data-st=load] .rplay::after{animation:none!important}
+@keyframes rhalo2{0%{transform:scale(1);opacity:.85}100%{transform:scale(1.55);opacity:0}}
+.live{animation:none!important;box-shadow:none!important}
+.radio[data-st=on] .rname{animation:none!important;background:none!important;color:#fff!important;-webkit-text-fill-color:#fff}
+.tools button::after,.tools a::after,.inb .go::after{animation:none!important;display:none}
+#thm .moon,#thm .tw,#thm .sun,#srcbtn .tg,#srcbtn .door{animation:none!important}
+#thm[data-dark="0"] svg.tg{animation:tlrock 5s ease-in-out infinite}
+#thm[data-dark="1"] svg.tg{animation:tlsun 14s linear infinite}
+#srcbtn svg{transform-origin:50% 90%;animation:tlhop 6s ease-in-out 1.5s infinite}
+/* ===== إيقاف الزخارف لما التطبيق يكون ساكن أو الجزء العلوي مش ظاهر ===== */
+:root.still .lgx *,:root.still .rring::before,:root.still .radio::after,:root.still .radio::before,:root.still .rplay::before,:root.still .rplay::after,:root.still .ico svg,:root.still .eq i,:root.still .live i,:root.still .tools *,:root.still .tools>*,:root.still .rcur,:root.still .reel svg,:root.still .inb img,:root.still .inb .go svg{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.lgx *,.rring::before{animation:none!important}}
+</style>
 <script src="hls.min.js"></script>
 <script>
 {
@@ -1174,17 +1212,20 @@ let lastPeriod=period(),lastDay=new Date().toDateString(),pendingReload=false;
 setInterval(()=>{
  const p=period(),day=new Date().toDateString();
  /* يوم جديد: تصفير الأذكار وتحميل حكمة ومعلومة اليوم الجديد */
- if(day!==lastDay){lastDay=day;if(radioOn()){const n=new Date();prog={day:`${n.getFullYear()}-${n.getMonth()+1}-${n.getDate()}`,morning:{},evening:{}};S.set('prog',prog);['morning','evening'].forEach(k=>{try{drawAdhkar(k)}catch(x){}});pendingReload=true}else location.reload();return}
+ if(day!==lastDay){lastDay=day;if(radioOn()){const n=new Date();prog={day:`${n.getFullYear()}-${n.getMonth()+1}-${n.getDate()}`,morning:{},evening:{}};S.set('prog',prog);['morning','evening'].forEach(k=>{try{drawAdhkar(k)}catch(x){}});pendingReload=true}else{pendingReload=true;softReload()}return}
  /* التبديل تلقائيًا بين أذكار الصباح والمساء */
  if(p!==lastPeriod){lastPeriod=p;const h=location.hash.slice(1);if(!h||h==='morning'||h==='evening'){history.replaceState(null,'',location.pathname+location.search+'#'+p);route()}}
- if(pendingReload&&!radioOn())location.reload();
+ softReload();
 },60000);
 /* تحديث التطبيق تلقائيًا عند رفع نسخة جديدة */
 /* ===== التثبيت كتطبيق ===== */
 if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>setInterval(()=>r.update().catch(()=>{}),3600000)).catch(()=>{}));
- const hadCtrl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtrl)return;if(radioOn())pendingReload=true;else location.reload()})}
+ const hadCtrl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtrl)return;pendingReload=true;softReload()})}
+/* التحديث يحصل بهدوء لما التطبيق يكون في الخلفية، عشان مايقطعش على المستخدم */
+function softReload(){if(!pendingReload)return;const busy=radioOn()||[...document.querySelectorAll('audio')].some(a=>!a.paused);if(!busy&&document.hidden)location.reload()}
+document.addEventListener('visibilitychange',softReload);
 /* إعادة تحميل معلومة اليوم كل ساعة */
-setInterval(()=>{fetch('daily.json?'+Date.now()).then(r=>r.json()).then(arr=>{const L=(Array.isArray(arr)?arr:[]).filter(x=>x&&x.title&&x.date<=ymd).sort((x,y)=>x.date<y.date?1:-1);if(L[0]&&L[0].title!==it.textContent)location.hash.slice(1)==='wisdom'&&!radioOn()?location.reload():(pendingReload=true)}).catch(()=>{})},3600000);
+setInterval(()=>{fetch('daily.json?'+Date.now()).then(r=>r.json()).then(arr=>{const L=(Array.isArray(arr)?arr:[]).filter(x=>x&&x.title&&x.date<=ymd).sort((x,y)=>x.date<y.date?1:-1);if(L[0]&&L[0].title!==it.textContent)(pendingReload=true,softReload())}).catch(()=>{})},3600000);
 
 /* ===== التنقل والإعدادات ===== */
 const V=['morning','evening','duas','wisdom','prophets','tasbih','sources','mood'];
@@ -1241,7 +1282,7 @@ function isNight(){const p=ptToday(),n=nowMin();return n>=p.maghrib||n<p.fajr}
  function drawPT(){if(!box)return;const p=ptToday(),nx=ptNext(),l=ptLoc();const left=Math.max(0,Math.round(nx.left*60)),h=Math.floor(left/3600),mi=Math.floor(left%3600/60),se=left%60;
   box.innerHTML=`<div class="pth"><div><div class="ptk">مواقيت الصلاة · ${l.n}</div><b>${PTN[nx.k]} بعد <span class="ptc">${ar(h)}:${ar(String(mi).padStart(2,'0'))}:${ar(String(se).padStart(2,'0'))}</span></b></div><button class="ghost" id="ptloc">${l.n==='القاهرة'?'استخدم موقعي':'القاهرة'}</button></div><div class="ptg">${Object.keys(PTN).map(k=>`<div class="${k===nx.k?'on':''}"><small>${PTN[k]}</small><b>${hm(p[k])}</b></div>`).join('')}</div><p class="ptn">محسوبة بطريقة الهيئة المصرية العامة للمساحة، وقد تختلف دقيقة أو اثنتين عن التقويم الرسمي.</p>`;
   const chip=document.getElementById('ptchip');if(chip)chip.innerHTML=`<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>${PTN[nx.k]} ${hm(nx.at)}`}
- drawPT();setInterval(drawPT,1000);
+ drawPT();let ptSig='';setInterval(()=>{const nx=ptNext(),sig=nx.k+nx.at+ptLoc().n;if(sig!==ptSig){ptSig=sig;drawPT();return}if(!document.getElementById('v-wisdom').classList.contains('on')||document.hidden)return;const c=box&&box.querySelector('.ptc');if(c){const left=Math.max(0,Math.round(nx.left*60)),h=Math.floor(left/3600),mi=Math.floor(left%3600/60),se=left%60;c.textContent=ar(h)+':'+ar(String(mi).padStart(2,'0'))+':'+ar(String(se).padStart(2,'0'))}},1000);
  box&&box.addEventListener('click',e=>{if(e.target.id!=='ptloc')return;const l=ptLoc();if(l.n!=='القاهرة'){S.set('ploc',null);drawPT();return}
   if(!navigator.geolocation){e.target.textContent='غير متاح';return}e.target.textContent='جارٍ التحديد…';
   navigator.geolocation.getCurrentPosition(pos=>{S.set('ploc',{n:'موقعك',lat:+pos.coords.latitude.toFixed(3),lng:+pos.coords.longitude.toFixed(3)});drawPT()},()=>{e.target.textContent='تعذّر التحديد';setTimeout(drawPT,1800)},{timeout:10000,maximumAge:864e5})});
@@ -1362,6 +1403,16 @@ drawAch();
 /* ---------- البيتا: نسخة تجريبية ---------- */
 
 
+
+/* ===== أداء: إيقاف الزخارف المتحركة وقت السكون ===== */
+{
+ let last=Date.now(),hdOff=false;const R=document.documentElement;
+ const upd=()=>R.classList.toggle('still',document.hidden||hdOff||Date.now()-last>20000);
+ const act=()=>{last=Date.now();if(R.classList.contains('still'))upd()};
+ ['pointerdown','keydown','touchstart','wheel'].forEach(e=>addEventListener(e,act,{passive:true}));addEventListener('scroll',act,{passive:true});
+ document.addEventListener('visibilitychange',upd);setInterval(upd,3000);
+ try{const hd=document.querySelector('header');new IntersectionObserver(es=>{hdOff=!es[0].isIntersecting;upd()}).observe(hd)}catch(x){}
+}
 }
 </script>
 
