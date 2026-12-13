@@ -232,7 +232,8 @@ h1,h2,h3{text-wrap:balance}
 .wrap{padding-inline:max(20px,env(safe-area-inset-left)) max(20px,env(safe-area-inset-right))}
 .hd h1{line-height:1.3}
 .hero blockquote{font-size:clamp(22px,6vw,36px);line-height:1.75}
-main{padding-top:30px}
+main.wrap{padding-top:34px;padding-bottom:48px}
+.top h2{padding-top:6px}
 .top{margin-bottom:18px;row-gap:14px}.top h2{line-height:1.4}.top p{line-height:1.6}
 .dk{padding:22px 22px 16px}.dk .t{line-height:2.15;margin-bottom:12px}
 .note{padding:14px 18px}
@@ -393,7 +394,7 @@ fetch('daily.json?'+Date.now()).then(r=>r.json()).then(arr=>{
 }).catch(()=>noInfo('تعذّر تحميل معلومة اليوم الآن. تأكد من اتصالك بالإنترنت.'));
 
 /* ===== مشغّل الإذاعة ===== */
-const STREAM='https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eDj2EPG1TJSZ96I3501GHL8PEQn19iEPIDOufl8yq2RY/a_8zddwpw4qxwk.m3u8';
+const STREAM='https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8';
 const rbtn=document.getElementById('rbtn'),rico=document.getElementById('rico'),rlbl=document.getElementById('rlbl'),rfall=document.getElementById('rfall');
 let au=null,hls=null,vol=1,sess=0,waitG=null;
 const ui=st=>{const on=st==='on'||st==='load';rbtn.setAttribute('aria-pressed',on);rico.textContent=on?'❚❚':'▶';rlbl.textContent=st==='load'?'جارٍ الاتصال…':st==='on'?'يُبث الآن · اضغط للإيقاف':st==='tap'?'المس الشاشة لبدء البث':'إذاعة القرآن الكريم من القاهرة'};
@@ -412,7 +413,7 @@ async function start(auto){
   hls.loadSource(STREAM);hls.attachMedia(au);
  }else if(au.canPlayType('application/vnd.apple.mpegurl')){au.src=STREAM;au.onerror=()=>{if(my===sess)fail()}}
  else{fail();return}
- au.onplaying=()=>{if(my===sess)ui('on')};
+ au.onplaying=()=>{if(my!==sess)return;ui('on');if(hls&&hls.liveSyncPosition&&au.currentTime<hls.liveSyncPosition-12)au.currentTime=hls.liveSyncPosition};
  try{await au.play()}catch(e){if(my!==sess)return;if(e&&e.name==='NotAllowedError'){waitGesture()}else fail()}
 }
 rbtn.onclick=()=>{if(au||waitG)stop();else start()};
@@ -426,12 +427,28 @@ document.getElementById('rvol').oninput=e=>{vol=+e.target.value;if(au)au.volume=
 if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'إذاعة القرآن الكريم من القاهرة',artist:'سكينة',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});navigator.mediaSession.setActionHandler('pause',()=>{if(au)stop()});navigator.mediaSession.setActionHandler('play',()=>{if(!au)start()})}
 
 document.getElementById('sg').addEventListener('click',e=>{if(e.target.closest('[data-radio]')){e.preventDefault();scrollTo({top:0,behavior:'smooth'});if(!au)start()}});
+/* ===== تشغيل تلقائي بالكامل ===== */
+const radioOn=()=>!!au&&rbtn.getAttribute('aria-pressed')==='true';
+let lastPeriod=period(),lastDay=new Date().toDateString(),pendingReload=false;
+setInterval(()=>{
+ const p=period(),day=new Date().toDateString();
+ /* يوم جديد: تصفير الأذكار وتحميل حكمة ومعلومة اليوم الجديد */
+ if(day!==lastDay){lastDay=day;if(radioOn())pendingReload=true;else location.reload();return}
+ /* التبديل تلقائيًا بين أذكار الصباح والمساء */
+ if(p!==lastPeriod){lastPeriod=p;const h=location.hash.slice(1);if(!h||h==='morning'||h==='evening'){history.replaceState(null,'',location.pathname+location.search+'#'+p);route()}}
+ if(pendingReload&&!radioOn())location.reload();
+},60000);
+/* تحديث التطبيق تلقائيًا عند رفع نسخة جديدة */
 /* ===== التثبيت كتطبيق ===== */
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>setInterval(()=>r.update().catch(()=>{}),3600000)).catch(()=>{}));
+ const hadCtrl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtrl)return;if(radioOn())pendingReload=true;else location.reload()})}
+/* إعادة تحميل معلومة اليوم كل ساعة */
+setInterval(()=>{fetch('daily.json?'+Date.now()).then(r=>r.json()).then(arr=>{const L=(Array.isArray(arr)?arr:[]).filter(x=>x&&x.title&&x.date<=ymd).sort((x,y)=>x.date<y.date?1:-1);if(L[0]&&L[0].title!==it.textContent)location.hash.slice(1)==='wisdom'&&!radioOn()?location.reload():(pendingReload=true)}).catch(()=>{})},3600000);
 
 /* ===== التنقل والإعدادات ===== */
 const V=['morning','evening','wisdom','prophets','tasbih','sources'];
-function route(){const h=location.hash.slice(1),v=V.includes(h)?h:(night?'evening':'morning');
+function period(){const h=new Date().getHours();return h>=15||h<4?'evening':'morning'}
+function route(){const h=location.hash.slice(1),v=V.includes(h)?h:period();
  V.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
  document.querySelectorAll('#tabs a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(v==='morning'||v==='evening')drawAdhkar(v)}
