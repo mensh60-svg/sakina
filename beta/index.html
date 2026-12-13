@@ -43,8 +43,8 @@ h1,h2,h3{line-height:1.15;margin:0}
 <body>
 <div class="sheet2" id="qrsh" role="dialog" aria-modal="true" aria-labelledby="qrh"><article><button class="x2" id="qrx" aria-label="إغلاق">×</button><h3 id="qrh">تلاوات قرّاء مصر</h3><p class="sub2">اختار القارئ والسورة</p>
 <label class="fl">القارئ<select id="qrr"></select></label><label class="fl">السورة<select id="qrs"></select></label>
-<div class="qrnow" id="qrnow"></div><div class="qrseek" id="qrseek"><i id="qrbar"></i></div><div class="qrt" id="qrt">–</div>
-<div class="qrc"><button id="qrv" aria-label="السورة السابقة">⏭</button><button class="qrp" id="qrp" aria-label="تشغيل"><span class="pl">▶</span><span class="pa">❚❚</span></button><button id="qrn" aria-label="السورة التالية">⏮</button></div>
+<div class="qrnow" id="qrnow"></div><div class="qrseek" id="qrseek"><i id="qrbar"></i></div><div class="qrt" id="qrt">٠:٠٠</div>
+<div class="qrc"><button id="qrv" aria-label="السورة السابقة"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6 6v12l8.5-6zM15 6v12l8.5-6z" transform="translate(-2.5 0)"/></svg></button><button class="qrp" id="qrp" aria-label="تشغيل"><span class="pl"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span><span class="pa"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect fill="currentColor" x="6" y="5" width="4.2" height="14" rx="1.3"/><rect fill="currentColor" x="13.8" y="5" width="4.2" height="14" rx="1.3"/></svg></span></button><button id="qrn" aria-label="السورة التالية"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M18 6v12l-8.5-6zM9 6v12L.5 12z" transform="translate(2.5 0)"/></svg></button></div>
 <p class="ptn">التلاوات من مكتبة mp3quran المفتوحة · تشغيل الإذاعة يوقف التلاوة والعكس.</p></article></div>
 <div class="sheet2" id="rmsh" role="dialog" aria-modal="true" aria-labelledby="rmh"><article><button class="x2" id="rmx" aria-label="إغلاق">×</button><h3 id="rmh">فكّرني بالأذكار كل يوم</h3><p class="sub2">اختار المواعيد، وهنضيف تذكير يومي في تقويم موبايلك</p>
 <div class="rmr"><label class="fl">أذكار الصباح<input type="time" id="rmm"></label><label class="fl">أذكار المساء<input type="time" id="rme"></label></div>
@@ -652,7 +652,8 @@ main.wrap{padding-top:34px;padding-bottom:48px}
 .qrt{text-align:center;color:var(--soft);font-size:13px;margin-top:4px;font-variant-numeric:tabular-nums}
 .qrc{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:8px}.qrc button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;cursor:pointer}
 .qrc .qrp{width:68px;height:68px;background:linear-gradient(180deg,#ffe3a6,#f3c969);border:0;color:#173f5f;font-size:22px;box-shadow:0 8px 20px #f3c96955}
-.qrp .pa{display:none}.qrp[data-st=on] .pa{display:inline}.qrp[data-st=on] .pl{display:none}
+.qrp .pa{display:none}.qrp[data-st=on] .pa{display:grid}.qrp[data-st=on] .pl{display:none}
+.qrc button{display:grid!important;place-items:center;padding:0!important;line-height:0;-webkit-tap-highlight-color:transparent;transition:transform .15s}.qrc button:active{transform:scale(.92)}.qrc button span{display:grid;place-items:center}.qrp .pl svg{transform:translateX(1.5px)}.qrc button svg{display:block}
 .rmr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pbtn{width:100%;min-height:50px;border:0;border-radius:14px;background:var(--lap);color:#fff;font:800 16px Tajawal,sans-serif;cursor:pointer}
 .sbtn{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px Tajawal,sans-serif;cursor:pointer;padding:0 12px}
@@ -1386,7 +1387,7 @@ try{
  const url=()=>RC[+rs.value][1]+String(ss.value).padStart(3,'0')+'.mp3';
  const ttl=()=>'سورة '+SN[ss.value-1]+' · '+RC[+rs.value][0];
  const ui=()=>{pb.dataset.st=ra.paused?'off':'on';pb.setAttribute('aria-label',ra.paused?'تشغيل':'إيقاف');document.getElementById('qrnow').textContent=ttl()};
- const fm=s=>isFinite(s)?ar(Math.floor(s/60))+':'+ar(String(Math.floor(s%60)).padStart(2,'0')):'–';
+ const fm=s=>isFinite(s)?ar(Math.floor(s/60))+':'+ar(String(Math.floor(s%60)).padStart(2,'0')):'٠:٠٠';
  const ms=()=>{try{navigator.mediaSession.metadata=new MediaMetadata({title:'سورة '+SN[ss.value-1],artist:RC[+rs.value][0],album:'سكينة',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});navigator.mediaSession.setActionHandler('play',()=>play());navigator.mediaSession.setActionHandler('pause',()=>ra.pause());navigator.mediaSession.setActionHandler('nexttrack',()=>nextS(1));navigator.mediaSession.setActionHandler('previoustrack',()=>nextS(-1))}catch(x){}};
  function play(){if(typeof wantOn!=='undefined'&&wantOn)try{stop()}catch(x){}if(ra.src!==url())ra.src=url();S.set('qr',{r:+rs.value,s:+ss.value});ra.play().then(()=>{ms();ui()}).catch(()=>{document.getElementById('qrnow').textContent='تعذّر التشغيل، تأكد من الإنترنت';ui()});track('recite','تشغيل تلاوة',1)}
  const nextS=n=>{const v=Math.min(114,Math.max(1,+ss.value+n));ss.value=v;play()};
@@ -1394,7 +1395,7 @@ try{
  document.getElementById('qrn').onclick=()=>nextS(1);document.getElementById('qrv').onclick=()=>nextS(-1);
  rs.onchange=ss.onchange=()=>{if(!ra.paused)play();else{S.set('qr',{r:+rs.value,s:+ss.value});ui()}};
  ra.ontimeupdate=()=>{bar.style.width=(ra.duration?ra.currentTime/ra.duration*100:0)+'%';tl.textContent=fm(ra.currentTime)+' / '+fm(ra.duration)};
- ra.onplay=ra.onpause=ui;ra.onended=()=>{if(+ss.value<114)nextS(1);else ui()};
+ ra.onplay=ra.onpause=ui;ra.onended=()=>{try{ra.currentTime=0}catch(x){}ui();bar.style.width='0%';tl.textContent='انتهت التلاوة · اضغط ▶ لإعادتها'};
  document.getElementById('qrseek').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();if(ra.duration)ra.currentTime=ra.duration*((r.right-e.clientX)/r.width)};
  document.getElementById('qropen').onclick=()=>{sh.classList.add('on');ui()};document.getElementById('qrx').onclick=()=>sh.classList.remove('on');
  sh.addEventListener('click',e=>{if(e.target===sh)sh.classList.remove('on')});
