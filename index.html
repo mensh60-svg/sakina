@@ -537,39 +537,54 @@ fetch('daily.json?'+Date.now()).then(r=>r.json()).then(arr=>{
 /* ===== مشغّل الإذاعة ===== */
 const STREAM='https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8';
 const rbtn=document.getElementById('rbtn'),rico=document.getElementById('rico'),rlbl=document.getElementById('rlbl'),rfall=document.getElementById('rfall');
-let au=null,hls=null,vol=1,sess=0,waitG=null;
-const ui=st=>{const on=st==='on'||st==='load';rbtn.setAttribute('aria-pressed',on);rico.textContent=on?'❚❚':'▶';rlbl.textContent=st==='load'?'جارٍ الاتصال…':st==='on'?'يُبث الآن · اضغط للإيقاف':st==='tap'?'المس الشاشة لبدء البث':'إذاعة القرآن الكريم من القاهرة'};
+/* عنصر صوت ثابت داخل الصفحة: يسمح باستمرار البث في الخلفية ومع قفل الشاشة */
+const UA=navigator.userAgent,isApple=/iP(hone|ad|od)/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||(/Safari\//.test(UA)&&!/Chrome|Chromium|CriOS|Android|Edg/.test(UA));
+const el=document.createElement('audio');el.setAttribute('playsinline','');el.setAttribute('webkit-playsinline','');el.preload='none';el.hidden=true;document.body.appendChild(el);
+let au=null,hls=null,vol=1,sess=0,waitG=null,wantOn=false,retry=0,lastT=0,lastMove=0;
+const ui=st=>{const on=st==='on'||st==='load';rbtn.setAttribute('aria-pressed',on);rico.textContent=on?'❚❚':'▶';rlbl.textContent=st==='load'?'جارٍ الاتصال…':st==='on'?'يُبث الآن · اضغط للإيقاف':st==='tap'?'المس الشاشة لبدء البث':st==='paused'?'توقف مؤقتًا · اضغط للاستئناف':'إذاعة القرآن الكريم من القاهرة'};
+const ms=st=>{try{navigator.mediaSession.playbackState=st}catch(x){}};
 function clearWait(){if(waitG){removeEventListener('pointerdown',waitG,true);removeEventListener('keydown',waitG,true);waitG=null}}
-function stop(){sess++;clearWait();if(hls){hls.destroy();hls=null}if(au){au.pause();au=null}ui('off')}
-function fail(){stop();rfall.hidden=false}
+function teardown(){if(hls){hls.destroy();hls=null}el.onpause=el.onplaying=el.onerror=null;el.pause();el.removeAttribute('src');try{el.load()}catch(x){}au=null}
+/* الإيقاف لا يحدث إلا بقرار المستخدم */
+function stop(){sess++;wantOn=false;clearWait();teardown();ui('off');ms('none')}
+/* عند انقطاع الإنترنت أو تعثّر البث: إعادة الاتصال تلقائيًا */
+function reconnect(){if(!wantOn)return;if(retry>=8){stop();rfall.hidden=false;return}const d=[2,3,5,8,15,30,30,60][retry++]*1000;ui('load');const my=++sess;teardown();setTimeout(()=>{if(wantOn&&my===sess)start(true,true)},d)}
 /* ينتظر أول لمسة من المستخدم إذا منع المتصفح التشغيل التلقائي */
 function waitGesture(){stop();ui('tap');waitG=e=>{if(e.target.closest&&e.target.closest('#rbtn,.rauto'))return;clearWait();start()};addEventListener('pointerdown',waitG,true);addEventListener('keydown',waitG,true)}
-async function start(auto){
- clearWait();const my=++sess;rfall.hidden=true;ui('load');
- au=new Audio();au.volume=vol;au.preload='auto';
- if(window.Hls&&Hls.isSupported()){
+async function start(auto,isRetry){
+ clearWait();if(!isRetry)retry=0;teardown();const my=++sess;wantOn=true;rfall.hidden=true;ui('load');
+ au=el;el.volume=vol;
+ if(isApple&&el.canPlayType('application/vnd.apple.mpegurl')){el.src=STREAM}
+ else if(window.Hls&&Hls.isSupported()){
   /* إعدادات البث اللحظي: البقاء قرب الحافة الحية للبث */
-  hls=new Hls({lowLatencyMode:true,liveSyncDurationCount:2,liveMaxLatencyDurationCount:4,maxBufferLength:12,backBufferLength:0,maxLiveSyncPlaybackRate:1.1});
-  hls.on(Hls.Events.ERROR,(e,d)=>{if(!d.fatal||my!==sess)return;if(d.type===Hls.ErrorTypes.NETWORK_ERROR&&d.details!=='manifestLoadError'){hls.startLoad()}else if(d.type===Hls.ErrorTypes.MEDIA_ERROR){hls.recoverMediaError()}else fail()});
-  hls.loadSource(STREAM);hls.attachMedia(au);
- }else if(au.canPlayType('application/vnd.apple.mpegurl')){au.src=STREAM;au.onerror=()=>{if(my===sess)fail()}}
- else{fail();return}
- au.onplaying=()=>{if(my!==sess)return;ui('on');if(hls&&hls.liveSyncPosition&&au.currentTime<hls.liveSyncPosition-12)au.currentTime=hls.liveSyncPosition};
- try{await au.play()}catch(e){if(my!==sess)return;if(e&&e.name==='NotAllowedError'){waitGesture()}else fail()}
+  hls=new Hls({lowLatencyMode:true,liveSyncDurationCount:2,liveMaxLatencyDurationCount:4,maxBufferLength:12,backBufferLength:0,maxLiveSyncPlaybackRate:1.1,manifestLoadingMaxRetry:4,levelLoadingMaxRetry:6,fragLoadingMaxRetry:6});
+  hls.on(Hls.Events.ERROR,(e,d)=>{if(!d.fatal||my!==sess)return;if(d.type===Hls.ErrorTypes.MEDIA_ERROR){hls.recoverMediaError()}else reconnect()});
+  hls.loadSource(STREAM);hls.attachMedia(el);
+ }else if(el.canPlayType('application/vnd.apple.mpegurl')){el.src=STREAM}
+ else{stop();rfall.hidden=false;return}
+ el.onerror=()=>{if(my===sess&&!hls)reconnect()};
+ el.onplaying=()=>{if(my!==sess)return;retry=0;ui('on');ms('playing');lastMove=Date.now();if(hls&&hls.liveSyncPosition&&el.currentTime<hls.liveSyncPosition-12)el.currentTime=hls.liveSyncPosition};
+ /* توقف من النظام (مكالمة مثلًا): يبقى جاهزًا للاستئناف من اللحظة الحالية */
+ el.onpause=()=>{if(my!==sess||!wantOn)return;ui('paused');ms('paused')};
+ try{await el.play()}catch(x){if(my!==sess)return;if(x&&x.name==='NotAllowedError'){waitGesture()}else reconnect()}
 }
-rbtn.onclick=()=>{if(au||waitG)stop();else start()};
-/* عند الرجوع للتطبيق بعد توقف طويل: القفز للحظة الحالية من البث */
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&au&&hls&&hls.liveSyncPosition&&au.currentTime<hls.liveSyncPosition-15)au.currentTime=hls.liveSyncPosition});
+rbtn.onclick=()=>{if(waitG){stop();return}if(wantOn&&au&&el.paused){start();return}if(wantOn){stop();return}start()};
+/* مراقبة البث: إذا تجمّد الصوت ٢٠ ثانية يعيد الاتصال */
+setInterval(()=>{if(!wantOn||!au||el.paused)return;const t=el.currentTime;if(t!==lastT){lastT=t;lastMove=Date.now();return}if(Date.now()-lastMove>20000){lastMove=Date.now();reconnect()}},5000);
+addEventListener('online',()=>{if(wantOn&&(!au||el.paused))start(true)});
+/* عند الرجوع للتطبيق: الاستئناف والقفز للحظة الحالية من البث */
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!wantOn)return;if(au&&el.paused){start(true);return}if(hls&&hls.liveSyncPosition&&el.currentTime<hls.liveSyncPosition-15)el.currentTime=hls.liveSyncPosition});
 const rauto=document.getElementById('rauto');
 rauto.checked=S.get('autoRadio',true);
-rauto.onchange=()=>{S.set('autoRadio',rauto.checked);if(rauto.checked&&!au&&!waitG)start()};
+rauto.onchange=()=>{S.set('autoRadio',rauto.checked);if(rauto.checked&&!wantOn&&!waitG)start()};
 if(rauto.checked)start(true);
-document.getElementById('rvol').oninput=e=>{vol=+e.target.value;if(au)au.volume=vol};
-if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'إذاعة القرآن الكريم من القاهرة',artist:'سكينة',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});navigator.mediaSession.setActionHandler('pause',()=>{if(au)stop()});navigator.mediaSession.setActionHandler('play',()=>{if(!au)start()})}
+document.getElementById('rvol').oninput=e=>{vol=+e.target.value;el.volume=vol};
+/* أزرار التحكم في شاشة القفل وشريط الإشعارات */
+if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'إذاعة القرآن الكريم من القاهرة',artist:'بث مباشر · سكينة',artwork:[{src:'icon-192.png',sizes:'192x192',type:'image/png'},{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});const H=(a,f)=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(x){}};H('play',()=>{if(!wantOn||el.paused)start()});H('pause',()=>stop());H('stop',()=>stop());H('seekbackward',null);H('seekforward',null);H('previoustrack',null);H('nexttrack',null)}
 
-document.getElementById('sg').addEventListener('click',e=>{if(e.target.closest('[data-radio]')){e.preventDefault();scrollTo({top:0,behavior:'smooth'});if(!au)start()}});
+document.getElementById('sg').addEventListener('click',e=>{if(e.target.closest('[data-radio]')){e.preventDefault();scrollTo({top:0,behavior:'smooth'});if(!wantOn)start()}});
 /* ===== تشغيل تلقائي بالكامل ===== */
-const radioOn=()=>!!au&&rbtn.getAttribute('aria-pressed')==='true';
+const radioOn=()=>wantOn;
 let lastPeriod=period(),lastDay=new Date().toDateString(),pendingReload=false;
 setInterval(()=>{
  const p=period(),day=new Date().toDateString();
