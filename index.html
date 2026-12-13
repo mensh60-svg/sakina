@@ -671,7 +671,7 @@ async function start(auto,isRetry){
  el.onplaying=()=>{if(my!==sess)return;retry=0;ui('on');ms('playing');lastMove=Date.now();if(hls&&hls.liveSyncPosition&&el.currentTime<hls.liveSyncPosition-12)el.currentTime=hls.liveSyncPosition};
  /* توقف من النظام (مكالمة مثلًا): يبقى جاهزًا للاستئناف من اللحظة الحالية */
  el.onpause=()=>{if(my!==sess||!wantOn)return;ui('paused');ms('paused')};
- try{await el.play()}catch(x){if(my!==sess)return;if(x&&x.name==='NotAllowedError'){waitGesture()}else reconnect()}
+ try{await el.play()}catch(x){if(my!==sess)return;if(x&&x.name==='NotAllowedError'){stop()}else reconnect()}
 }
 rbtn.onclick=()=>{if(waitG){stop();return}if(wantOn&&au&&el.paused){start();return}if(wantOn){stop();return}start()};
 /* مراقبة البث: إذا تجمّد الصوت ٢٠ ثانية يعيد الاتصال */
@@ -679,8 +679,7 @@ setInterval(()=>{if(!wantOn||!au||el.paused)return;const t=el.currentTime;if(t!=
 addEventListener('online',()=>{if(wantOn&&(!au||el.paused))start(true)});
 /* عند الرجوع للتطبيق: الاستئناف والقفز للحظة الحالية من البث */
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!wantOn)return;if(au&&el.paused){start(true);return}if(hls&&hls.liveSyncPosition&&el.currentTime<hls.liveSyncPosition-15)el.currentTime=hls.liveSyncPosition});
-/* التشغيل التلقائي عند فتح التطبيق */
-start(true);
+/* الإذاعة لا تعمل إلا بزر التشغيل */
 /* أزرار التحكم في شاشة القفل وشريط الإشعارات */
 if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'إذاعة القرآن الكريم من القاهرة',artist:'بث مباشر · سكينة',artwork:[{src:'icon-192.png',sizes:'192x192',type:'image/png'},{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});const H=(a,f)=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(x){}};H('play',()=>{if(!wantOn||el.paused)start()});H('pause',()=>stop());H('stop',()=>stop());H('seekbackward',null);H('seekforward',null);H('previoustrack',null);H('nexttrack',null)}
 
