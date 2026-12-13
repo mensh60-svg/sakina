@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: https://*.webvideocore.net; connect-src 'self' https://*.webvideocore.net; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.goatcounter.com; media-src 'self' blob: https://*.webvideocore.net; connect-src 'self' https://*.webvideocore.net; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>سكينة: أذكار وحكم وقصص الأنبياء</title>
@@ -535,6 +535,15 @@ main.wrap{padding-top:34px;padding-bottom:48px}
 <script src="hls.min.js"></script>
 <script>
 {
+/* ===== الإحصائيات (GoatCounter): بدون كوكيز وبدون بيانات شخصية ===== */
+const GC='sakina';
+let gcLast='',gcRef=document.referrer;
+function track(p,t,ev){try{if(!GC||!/\.github\.io$/.test(location.hostname))return;if(!ev){if(p===gcLast)return;gcLast=p}
+ const q=new URLSearchParams({p,t:t||p,rnd:Math.random().toString(36).slice(2,9)});if(ev)q.set('e','true');
+ if(gcRef){q.set('r',gcRef);gcRef=''}if(!ev)q.set('s',[screen.width,screen.height,devicePixelRatio||1].join(','));
+ new Image().src=`https://${GC}.goatcounter.com/count?${q}`}catch(x){}}
+const VT={morning:'أذكار الصباح',evening:'أذكار المساء',duas:'الأدعية',wisdom:'حكمة اليوم',prophets:'قصص الأنبياء',tasbih:'السبحة',sources:'المصادر'};
+
 const ar=n=>Number(n).toLocaleString('ar-EG');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const S={get(k,d){try{const v=localStorage.getItem('sakina:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('sakina:'+k,JSON.stringify(v))}catch(e){}}};
@@ -600,12 +609,13 @@ document.addEventListener('click',e=>{
   else{sub='على الكمبيوتر من Chrome أو Edge';st=['اضغط أيقونة التثبيت في آخر شريط العنوان، أو قائمة المتصفح ⋮','اختر «تثبيت سكينة»','سيفتح كتطبيق مستقل في نافذته الخاصة']}
   document.getElementById('insub').textContent=sub;document.getElementById('insl').innerHTML=st.map(x=>`<li><span>${x}</span></li>`).join('');ins.classList.add('on');document.getElementById('insx').focus({preventScroll:true})};
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();evt=e;show()});
- addEventListener('appinstalled',()=>{evt=null;hide(3650)});
- document.getElementById('ingo').onclick=async()=>{if(evt){const e=evt;evt=null;try{await e.prompt();const r=await e.userChoice;if(r&&r.outcome==='accepted')hide(3650)}catch(x){guide()}}else guide()};
+ addEventListener('appinstalled',()=>{evt=null;hide(3650);track('app-installed','تثبيت التطبيق',1)});
+ document.getElementById('ingo').onclick=async()=>{track('install-click','ضغط زر التثبيت',1);if(evt){const e=evt;evt=null;try{await e.prompt();const r=await e.userChoice;if(r&&r.outcome==='accepted')hide(3650)}catch(x){guide()}}else guide()};
  document.getElementById('inx').onclick=()=>hide(3);
  const cl=()=>ins.classList.remove('on');document.getElementById('insx').onclick=cl;ins.addEventListener('click',e=>{if(e.target===ins)cl()});
  addEventListener('keydown',e=>{if(e.key==='Escape')cl()});
  setTimeout(()=>{if(!evt)show()},1600);
+ if(standalone())track('open-app','فتح من التطبيق المثبّت',1);
 }
 
 /* ===== مكافأة الإتمام ===== */
@@ -629,7 +639,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const dkey=()=>{const n=new Date();return `${n.getFullYear()}-${n.getMonth()+1}-${n.getDate()}`};
 function streak(k){const st=S.get('streak',{}),t=dkey(),y=new Date();y.setDate(y.getDate()-1);const yk=`${y.getFullYear()}-${y.getMonth()+1}-${y.getDate()}`;const o=st[k]||{};if(o.last!==t){o.n=o.last===yk?(o.n||0)+1:1;o.last=t;st[k]=o;S.set('streak',st)}return o.n}
 const rw=document.getElementById('rw');let rwAt=0,rwBack=null;
-function reward(k,extra){
+function reward(k,extra){track('done-'+k,{morning:'إتمام أذكار الصباح',evening:'إتمام أذكار المساء',tasbih:'إتمام هدف التسبيح'}[k],1);
  const R=RW[k],q=(k!=='tasbih'&&Math.random()<.35)?RQK[k]:pick(RQ);
  document.getElementById('rwh').textContent=R.h;
  document.getElementById('rwk').textContent=pick(R.k);
@@ -791,15 +801,15 @@ function drawShare(){if(!shItem)return;const c=SX,W=1080,H=1350,t=TP[shT];c.setT
  c.globalAlpha=.35;c.fillStyle=t.tx;c.fillRect(W/2-200,1150,400,2);c.globalAlpha=1;
  c.font='700 50px Amiri, serif';const nm='سَكينة';const nw=c.measureText(nm).width;const gx=W/2+(nw+80)/2-34;logo(c,gx,1218,34);c.fillStyle=t.tx;c.textAlign='right';c.fillText(nm,gx-50,1214);c.textAlign='center';
  c.font='500 26px Tajawal, sans-serif';c.fillStyle=t.sb;c.fillText('أذكار وحكم تطمئن بها القلوب',W/2,1278)}
-async function openShare(item){shItem=item;SN.textContent='';SH.classList.add('on');try{const tx=item.t+' سَكينة ۝١٢٣٤٥٦٧٨٩٠',ts=item.k+' '+item.s+' أذكار وحكم تطمئن بها القلوب';await Promise.all([document.fonts.load('700 60px Amiri',tx),document.fonts.load('800 30px Tajawal',ts),document.fonts.load('500 30px Tajawal',ts)])}catch(x){}drawShare();document.getElementById('shx').focus()}
+async function openShare(item){track('share-open','فتح مشاركة كصورة',1);shItem=item;SN.textContent='';SH.classList.add('on');try{const tx=item.t+' سَكينة ۝١٢٣٤٥٦٧٨٩٠',ts=item.k+' '+item.s+' أذكار وحكم تطمئن بها القلوب';await Promise.all([document.fonts.load('700 60px Amiri',tx),document.fonts.load('800 30px Tajawal',ts),document.fonts.load('500 30px Tajawal',ts)])}catch(x){}drawShare();document.getElementById('shx').focus()}
 const closeSh=()=>SH.classList.remove('on');
 SH.onclick=e=>{if(e.target===SH||e.target.id==='shx')closeSh()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&SH.classList.contains('on'))closeSh()});
 document.getElementById('tpl').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;shT=+b.dataset.t;S.set('shT',shT);document.querySelectorAll('#tpl button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawShare()};
 const blobP=()=>new Promise(r=>SC.toBlob(r,'image/png'));
 function save(b){const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='sakina.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);SN.textContent='تم حفظ الصورة ✓'}
-document.getElementById('shdl').onclick=async()=>{const b=await blobP();if(b)save(b)};
-document.getElementById('shgo').onclick=async()=>{const b=await blobP();if(!b)return;const file=new File([b],'sakina.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'من تطبيق سكينة',text:shItem.t+'\n'+shItem.s+'\n— من تطبيق سكينة'});SN.textContent='تمت المشاركة ✓'}else{save(b);SN.textContent='المشاركة غير متاحة هنا، فحفظنا الصورة لتشاركها ✓'}}catch(x){if(x&&x.name!=='AbortError'){save(b)}}};
+document.getElementById('shdl').onclick=async()=>{const b=await blobP();if(b){track('share-save','حفظ صورة',1);save(b)}};
+document.getElementById('shgo').onclick=async()=>{const b=await blobP();if(!b)return;const file=new File([b],'sakina.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[file]})){track('share-image','مشاركة صورة',1);await navigator.share({files:[file],title:'من تطبيق سكينة',text:shItem.t+'\n'+shItem.s+'\n— من تطبيق سكينة'});SN.textContent='تمت المشاركة ✓'}else{save(b);SN.textContent='المشاركة غير متاحة هنا، فحفظنا الصورة لتشاركها ✓'}}catch(x){if(x&&x.name!=='AbortError'){save(b)}}};
 const wlab=w=>'حكمة · '+(w[2]==='قرآن'?'من القرآن الكريم':'من السنة النبوية');
 document.getElementById('wimg').onclick=()=>{const w=W[wi];openShare({k:wlab(w),t:w[0],s:w[1]})};
 document.getElementById('wl').addEventListener('click',e=>{const b=e.target.closest('[data-wi]');if(!b)return;const w=W[+b.dataset.wi];openShare({k:wlab(w),t:w[0],s:w[1]})});
@@ -901,7 +911,7 @@ async function start(auto,isRetry){
  el.onpause=()=>{if(my!==sess||!wantOn)return;sysPaused=true;ui('paused');ms('paused')};
  try{await el.play()}catch(x){if(my!==sess)return;if(x&&x.name==='NotAllowedError'){stop()}else reconnect()}
 }
-rbtn.onclick=()=>{if(waitG){stop();return}if(wantOn&&au&&el.paused){start();return}if(wantOn){stop();return}start()};
+rbtn.onclick=()=>{if(waitG){stop();return}if(wantOn&&au&&el.paused){start();return}if(wantOn){stop();return}track('radio-play','تشغيل الإذاعة',1);start()};
 /* مراقبة البث: إذا تجمّد الصوت ٢٠ ثانية يعيد الاتصال */
 setInterval(()=>{if(!wantOn||!au||el.paused)return;const t=el.currentTime;if(t!==lastT){lastT=t;lastMove=Date.now();return}if(Date.now()-lastMove>20000){lastMove=Date.now();reconnect()}},5000);
 addEventListener('online',()=>{if(wantOn&&!sysPaused&&(!au||el.paused))start(true)});
@@ -933,7 +943,7 @@ setInterval(()=>{fetch('daily.json?'+Date.now()).then(r=>r.json()).then(arr=>{co
 /* ===== التنقل والإعدادات ===== */
 const V=['morning','evening','duas','wisdom','prophets','tasbih','sources'];
 function period(){const h=new Date().getHours();return h>=15||h<4?'evening':'morning'}
-function route(){const h=location.hash.slice(1),v=V.includes(h)?h:period();
+function route(){const h=location.hash.slice(1),v=V.includes(h)?h:period();track('/'+v,VT[v]||v);
  V.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
  const ad=v==='morning'||v==='evening',na=document.getElementById('navAdhkar');na.setAttribute('href','#'+(ad?v:period()));
  document.querySelectorAll('#tabs a').forEach(a=>(a===na?ad:a.getAttribute('href')==='#'+v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
