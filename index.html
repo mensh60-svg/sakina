@@ -565,6 +565,7 @@ main.wrap{padding-top:34px;padding-bottom:48px}
 .ins h3{margin:0 0 4px;font-size:21px;text-align:center}.ins .sub{margin:0 0 14px;text-align:center;color:var(--soft);font-size:14.5px}
 .ins ol{margin:0 0 16px;padding:0;list-style:none;counter-reset:n}
 .ins li{counter-increment:n;display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.6}
+.ins li small{display:block;color:var(--soft);font-size:13.5px;line-height:1.5}
 .ins li::before{content:counter(n,arabic-indic);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--tqs);color:var(--tq);font-weight:800}
 .ins li i{display:inline-grid;place-items:center;vertical-align:middle;width:28px;height:28px;border-radius:8px;background:var(--tqs);color:var(--tq);font-style:normal;margin:0 2px}
 .ins button{width:100%;min-height:48px;border:0;border-radius:14px;background:var(--lap);color:#fff;font:800 17px Tajawal,sans-serif;cursor:pointer}
@@ -855,7 +856,7 @@ const MIC={"hamm": "<path d=\"M7 18h10a4 4 0 0 0 .5-8 5.5 5.5 0 0 0-10.6 1.5A3.3
  const guide=()=>{let sub,st;
   if(inApp){sub='التثبيت لا يعمل من داخل هذا التطبيق، افتح الرابط في المتصفح أولًا';st=[`اضغط ${DOT} أو زر المشاركة أعلى الشاشة`,ios?'اختر «فتح في Safari»':'اختر «فتح في Chrome» أو «الفتح في المتصفح»','ثم اضغط زر «تثبيت» من جديد']}
   else if(ios&&iosOther){sub='على الآيفون يتم التثبيت من متصفح Safari';st=['انسخ الرابط وافتحه في Safari',`اضغط زر المشاركة ${SH} أسفل الشاشة`,`اختر «إضافة إلى الشاشة الرئيسية» ${PL}`]}
-  else if(ios){sub='ثلاث خطوات بسيطة على الآيفون والآيباد';st=[`اضغط زر المشاركة ${SH} في شريط Safari`,`مرّر للأسفل واختر «إضافة إلى الشاشة الرئيسية» ${PL}`,'اضغط «إضافة» وستجد سكينة بين تطبيقاتك']}
+  else if(ios){sub='من متصفح Safari على الآيفون والآيباد';st=[`اضغط النقاط الثلاث ⋯ بجوار شريط العنوان، ثم «مشاركة» ${SH}<br><small>في الإصدارات الأقدم: اضغط زر المشاركة ${SH} مباشرة</small>`,`مرّر للأسفل واختر «إضافة إلى الشاشة الرئيسية» ${PL}`,'اترك «فتح كتطبيق ويب» مفعّلًا، واضغط «إضافة»']}
   else if(android){sub='من متصفح Chrome أو Samsung Internet';st=[`اضغط قائمة المتصفح ${DOT} أعلى الشاشة`,'اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»','اضغط «تثبيت» وستجد سكينة بين تطبيقاتك']}
   else{sub='على الكمبيوتر من Chrome أو Edge';st=['اضغط أيقونة التثبيت في آخر شريط العنوان، أو قائمة المتصفح ⋮','اختر «تثبيت سكينة»','سيفتح كتطبيق مستقل في نافذته الخاصة']}
   document.getElementById('insub').textContent=sub;document.getElementById('insl').innerHTML=st.map(x=>`<li><span>${x}</span></li>`).join('');ins.classList.add('on');document.getElementById('insx').focus({preventScroll:true})};
