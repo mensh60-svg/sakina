@@ -368,24 +368,25 @@ fetch('daily.json?'+Date.now()).then(r=>r.json()).then(arr=>{
 
 /* ===== مشغّل الإذاعة ===== */
 const STREAM='https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eDj2EPG1TJSZ96I3501GHL8PEQn19iEPIDOufl8yq2RY/a_8zddwpw4qxwk.m3u8';
-const au=new Audio(),rbtn=document.getElementById('rbtn'),rico=document.getElementById('rico'),rlbl=document.getElementById('rlbl'),rfall=document.getElementById('rfall');
-let hls=null,ready=false;
-const ui=st=>{const on=st==='on';rbtn.setAttribute('aria-pressed',on);rico.textContent=on?'❚❚':'▶';rlbl.textContent=st==='load'?'جارٍ الاتصال…':on?'يُبث الآن · اضغط للإيقاف':'إذاعة القرآن الكريم من القاهرة'};
-const fail=()=>{ui('off');rfall.hidden=false;if(hls){hls.destroy();hls=null}ready=false};
-function setup(){
- if(au.canPlayType('application/vnd.apple.mpegurl')){au.src=STREAM;ready=true}
- else if(window.Hls&&Hls.isSupported()){hls=new Hls({liveDurationInfinity:true});hls.loadSource(STREAM);hls.attachMedia(au);hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)fail()});ready=true}
+const rbtn=document.getElementById('rbtn'),rico=document.getElementById('rico'),rlbl=document.getElementById('rlbl'),rfall=document.getElementById('rfall');
+let au=null,hls=null,vol=1,sess=0;
+const ui=st=>{const on=st!=='off';rbtn.setAttribute('aria-pressed',on);rico.textContent=on?'❚❚':'▶';rlbl.textContent=st==='load'?'جارٍ الاتصال…':st==='on'?'يُبث الآن · اضغط للإيقاف':'إذاعة القرآن الكريم من القاهرة'};
+function stop(){sess++;if(hls){hls.destroy();hls=null}if(au){au.pause();au=null}ui('off')}
+function fail(){stop();rfall.hidden=false}
+async function start(){
+ const my=++sess;rfall.hidden=true;ui('load');
+ au=new Audio();au.volume=vol;
+ if(window.Hls&&Hls.isSupported()){hls=new Hls({liveDurationInfinity:true});hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal&&my===sess)fail()});hls.loadSource(STREAM);hls.attachMedia(au)}
+ else if(au.canPlayType('application/vnd.apple.mpegurl')){au.src=STREAM;au.onerror=()=>{if(my===sess)fail()}}
+ else{fail();return}
+ au.onplaying=()=>{if(my===sess)ui('on')};
+ try{await au.play()}catch(e){if(my===sess)fail()}
 }
-rbtn.onclick=async()=>{
- if(!au.paused){au.pause();if(hls){hls.destroy();hls=null}ready=false;au.removeAttribute('src');ui('off');return}
- rfall.hidden=true;ui('load');if(!ready)setup();if(!ready){fail();return}
- try{await au.play();ui('on')}catch(e){fail()}
-};
-au.onerror=()=>{if(!au.paused||rbtn.getAttribute('aria-pressed')==='true')fail()};
-document.getElementById('rvol').oninput=e=>{au.volume=+e.target.value};
-if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'إذاعة القرآن الكريم من القاهرة',artist:'سكينة',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});navigator.mediaSession.setActionHandler('pause',()=>{if(!au.paused)rbtn.click()});navigator.mediaSession.setActionHandler('play',()=>{if(au.paused)rbtn.click()})}
+rbtn.onclick=()=>{if(au)stop();else start()};
+document.getElementById('rvol').oninput=e=>{vol=+e.target.value;if(au)au.volume=vol};
+if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'إذاعة القرآن الكريم من القاهرة',artist:'سكينة',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});navigator.mediaSession.setActionHandler('pause',()=>{if(au)stop()});navigator.mediaSession.setActionHandler('play',()=>{if(!au)start()})}
 
-document.getElementById('sg').addEventListener('click',e=>{if(e.target.closest('[data-radio]')){e.preventDefault();scrollTo({top:0,behavior:'smooth'});if(au.paused)rbtn.click()}});
+document.getElementById('sg').addEventListener('click',e=>{if(e.target.closest('[data-radio]')){e.preventDefault();scrollTo({top:0,behavior:'smooth'});if(!au)start()}});
 /* ===== التثبيت كتطبيق ===== */
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
