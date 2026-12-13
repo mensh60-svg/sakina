@@ -667,7 +667,8 @@ const MIC={"hamm": "<path d=\"M7 18h10a4 4 0 0 0 .5-8 5.5 5.5 0 0 0-10.6 1.5A3.3
  mg.addEventListener('scroll',()=>{paint();clearTimeout(settle);settle=setTimeout(()=>{const b=center();if(b&&b.dataset.m!==cur)pick(b,true)},170)},{passive:true});
  function pick(b,user){cur=b.dataset.m;btns.forEach(x=>x.setAttribute('aria-selected',x===b));mw.style.setProperty('--mc',MD.m[cur].c);document.getElementById('rnm').textContent=MD.m[cur].n;pool=shuf(MD.m[cur].items.map((_,i)=>i));pos=0;if(user&&ready)track('mood-'+cur,'حالتي: '+MD.m[cur].n,1);show(false)}
  const goTo=(b,sm)=>b.scrollIntoView({inline:'center',block:'nearest',behavior:sm&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'});
- const step=n=>{const i=btns.findIndex(x=>x.dataset.m===cur);const b=btns[Math.max(0,Math.min(btns.length-1,i+n))];goTo(b,1)};
+ const go=b=>{goTo(b,1);setTimeout(()=>{if(b.dataset.m!==cur){goTo(b,0);paint();pick(b,true)}},650)};
+ const step=n=>{const i=btns.findIndex(x=>x.dataset.m===cur);go(btns[Math.max(0,Math.min(btns.length-1,i+n))])};
  document.getElementById('rnx').onclick=()=>step(1);document.getElementById('rpv').onclick=()=>step(-1);
  mg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){step(1);e.preventDefault()}if(e.key==='ArrowRight'){step(-1);e.preventDefault()}});
  if(location.hash==='#mood')setTimeout(()=>window.__moodInit(),0);
@@ -679,7 +680,7 @@ const MIC={"hamm": "<path d=\"M7 18h10a4 4 0 0 0 .5-8 5.5 5.5 0 0 0-10.6 1.5A3.3
  function show(first){const m=MD.m[cur],ids=batch();mo.style.setProperty('--mc',m.c);
   mo.innerHTML=`<div class="mh" id="mh"><div class="k">حالتي · ${m.n}</div><h3>${m.n==='عاوز أتوب'?'باب التوبة مفتوح':'ربنا معاك'}</h3><p>${m.w}</p></div><div class="ml">`+ids.map(i=>{const x=m.items[i];return `<div class="mc"><span class="ty">${x[0]==='آية'?'من القرآن الكريم':x[0]==='دعاء'?'دعاء':'من السنة النبوية'}</span><p>${x[1]}</p><div class="src">${x[2]}</div><details><summary>${x[0]==='آية'?'التفسير':'الشرح'}</summary>${x[3]} <a href="${x[4]}" target="_blank" rel="noopener">المصدر</a><div class="src" style="margin-top:4px">${x[0]==='آية'?'بتصرّف من «التفسير الوسيط» للشيخ محمد سيد طنطاوي، شيخ الأزهر':'بتصرّف من شروح الحديث'}</div></details><div class="m"><button data-mcp="${i}">نسخ</button><button data-mim="${i}">مشاركة كصورة</button></div></div>`}).join('')+`</div><div class="mnx"><button class="a" id="mmore">نصوص تانية</button><button class="b" id="mchg">غيّر حالتي</button></div>`+(cur==='hamm'||cur==='sad'?`<div class="mhelp">ولو الضيق طوّل أو تقل عليك، كلّم حد بتثق فيه، ومتترددش تتواصل مع <b>الخط الساخن للدعم النفسي</b> التابع لوزارة الصحة على مدار الساعة: <a href="tel:16328">16328</a></div>`:'');
   if(first)document.getElementById('mh').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
- mg.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;goTo(b,1);if(b.dataset.m!==cur)setTimeout(()=>{if(b.dataset.m!==cur)pick(b,true)},400)};
+ mg.onclick=e=>{const b=e.target.closest('[data-m]');if(b)go(b)};
  mo.onclick=async e=>{const t=e.target;if(t.id==='mmore'){show(false);document.getElementById('mh').scrollIntoView({block:'start'});return}
   if(t.id==='mchg'){mw.scrollIntoView({behavior:'smooth',block:'start'});return}
   const m=MD.m[cur];if(t.dataset.mim!==undefined){const x=m.items[+t.dataset.mim];openShare({k:'حالتي · '+m.n,t:x[1],s:x[2]});return}
