@@ -759,7 +759,7 @@ const VT={morning:'أذكار الصباح',evening:'أذكار المساء',du
 
 const ar=n=>Number(n).toLocaleString('ar-EG');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const S={get(k,d){try{const v=localStorage.getItem('sakina:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('sakina:'+k,JSON.stringify(v))}catch(e){}}};
+const S={get(k,d){try{const v=localStorage.getItem('sakina:'+k);if(v==null)return d;const x=JSON.parse(v);if(d!==null&&d!==undefined){if(x===null||typeof x!==typeof d||Array.isArray(x)!==Array.isArray(d)||(typeof x==='number'&&!isFinite(x)))return d;if(typeof d==='object'&&!Array.isArray(d)){const o=Object.assign({},d,x);for(const q in d)if(d[q]!==null&&(o[q]===null||typeof o[q]!==typeof d[q]||Array.isArray(o[q])!==Array.isArray(d[q])))o[q]=d[q];return o}}return x}catch(e){return d}},set(k,v){try{localStorage.setItem('sakina:'+k,JSON.stringify(v))}catch(e){}}};
 const d=new Date(),today=`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
 const night=d.getHours()>=15||d.getHours()<4;
 
@@ -787,7 +787,7 @@ const Z=[
  ['اللهم صلِّ وسلِّم على نبينا محمد',null,10,'الصلاة على النبي ﷺ مستحبة في كل وقت · صحيح مسلم (٤٠٨)','«مَنْ صَلَّى عَلَيَّ وَاحِدَةً صَلَّى اللَّهُ عَلَيْهِ عَشْرًا»'],
 ];
 const LIST={morning:Z.filter(z=>z[0]).map(z=>({t:z[0],c:z[2],s:z[3],f:z[4]})),evening:Z.filter(z=>z[1]||(z[0]&&!/أصبحنا|اليوم/.test(z[0]))).map(z=>({t:z[1]||z[0],c:z[2],s:z[3],f:z[4]}))};
-let prog=S.get('prog',{});if(prog.day!==today)prog={day:today,morning:{},evening:{}};
+let prog=S.get('prog',{});if(prog.day!==today||!prog.morning||typeof prog.morning!=='object'||!prog.evening||typeof prog.evening!=='object')prog={day:today,morning:{},evening:{}};
 
 function drawAdhkar(k){
  const L=LIST[k],p=prog[k];
@@ -1149,12 +1149,12 @@ sheet.onclick=e=>{if(e.target===sheet||e.target.id==='sx')closeS()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('on'))closeS()});
 
 /* ===== السبحة ===== */
-const PH0=['سبحان الله','الحمد لله','الله أكبر','لا إله إلا الله','أستغفر الله','لا حول ولا قوة إلا بالله'],TG=[33,100,1000];let PH=PH0.concat(S.get('tcustom',[]));
+const PH0=['سبحان الله','الحمد لله','الله أكبر','لا إله إلا الله','أستغفر الله','لا حول ولا قوة إلا بالله'],TG=[33,100,1000];let PH=PH0.concat(S.get('tcustom',[]).filter(x=>typeof x==='string'&&x.trim()).slice(0,10).map(x=>x.slice(0,120)));
 let T=S.get('tasbih',{p:0,g:33,c:0,all:0});
 const tph=document.getElementById('tph'),tgt=document.getElementById('tgt'),tc=document.getElementById('tc'),tn=document.getElementById('tn'),ti=document.getElementById('tinfo');
-function drawT(){if(T.p>=PH.length)T.p=0;tph.innerHTML=PH.map((p,i)=>`<button aria-pressed="${i===T.p}" data-i="${i}">${esc(p)}${i>=PH0.length?`<i data-del="${i}" aria-label="حذف">×</i>`:''}</button>`).join('');drawHist();tgt.innerHTML=TG.map(g=>`<button aria-pressed="${g===T.g}" data-g="${g}">${ar(g)}</button>`).join('');tc.textContent=ar(T.c);tn.textContent=PH[T.p];ti.innerHTML=`الهدف ${ar(T.g)} · أتممت <b>${ar(Math.floor(T.c/T.g))}</b> دورة · مجموع تسبيحك ${ar(T.all)}`;S.set('tasbih',T)}
-tph.onclick=e=>{const x=e.target.closest('[data-del]');if(x){const i=+x.dataset.del,cu=S.get('tcustom',[]);cu.splice(i-PH0.length,1);S.set('tcustom',cu);PH=PH0.concat(cu);if(T.p===i)T.p=0;else if(T.p>i)T.p--;T.c=0;drawT();return}const b=e.target.closest('[data-i]');if(b){T.p=+b.dataset.i;T.c=0;drawT()}};
-document.getElementById('tadd').onsubmit=e=>{e.preventDefault();const v=document.getElementById('taddi').value.trim();if(!v)return;const cu=S.get('tcustom',[]);if(cu.length>=10)return;cu.push(v);S.set('tcustom',cu);PH=PH0.concat(cu);T.p=PH.length-1;T.c=0;document.getElementById('taddi').value='';drawT()};
+function drawT(){if(!(T.p>=0&&T.p<PH.length))T.p=0;T.p=Math.floor(T.p);if(!TG.includes(T.g))T.g=33;if(!(T.c>=0))T.c=0;if(!(T.all>=0))T.all=0;tph.innerHTML=PH.map((p,i)=>`<button aria-pressed="${i===T.p}" data-i="${i}">${esc(p)}${i>=PH0.length?`<i data-del="${i}" aria-label="حذف">×</i>`:''}</button>`).join('');drawHist();tgt.innerHTML=TG.map(g=>`<button aria-pressed="${g===T.g}" data-g="${g}">${ar(g)}</button>`).join('');tc.textContent=ar(T.c);tn.textContent=PH[T.p];ti.innerHTML=`الهدف ${ar(T.g)} · أتممت <b>${ar(Math.floor(T.c/T.g))}</b> دورة · مجموع تسبيحك ${ar(T.all)}`;S.set('tasbih',T)}
+tph.onclick=e=>{const x=e.target.closest('[data-del]');if(x){const i=+x.dataset.del,cu=S.get('tcustom',[]).filter(x=>typeof x==='string'&&x.trim()).slice(0,10);cu.splice(i-PH0.length,1);S.set('tcustom',cu);PH=PH0.concat(cu);if(T.p===i)T.p=0;else if(T.p>i)T.p--;T.c=0;drawT();return}const b=e.target.closest('[data-i]');if(b){T.p=+b.dataset.i;T.c=0;drawT()}};
+document.getElementById('tadd').onsubmit=e=>{e.preventDefault();const v=document.getElementById('taddi').value.trim();if(!v)return;const cu=S.get('tcustom',[]).filter(x=>typeof x==='string');if(cu.length>=10)return;cu.push(v.slice(0,120));S.set('tcustom',cu);PH=PH0.concat(cu);T.p=PH.length-1;T.c=0;document.getElementById('taddi').value='';drawT()};
 function drawHist(){const h=S.get('thist',{}),el=document.getElementById('thist');if(!el)return;const days=[];for(let i=6;i>=0;i--){const d2=new Date();d2.setDate(d2.getDate()-i);const k=`${d2.getFullYear()}-${d2.getMonth()+1}-${d2.getDate()}`;days.push([d2,h[k]||0])}const mx=Math.max(1,...days.map(x=>x[1]));const wd=new Intl.DateTimeFormat('ar-EG',{weekday:'short'});el.innerHTML='<div class="ptk">تسبيحك آخر ٧ أيام</div><div class="thb">'+days.map(([d2,n],i)=>`<div class="${i===6?'on':''}"><span>${n?ar(n):''}</span><i style="height:${Math.round(n/mx*100)}%"></i><small>${i===6?'اليوم':wd.format(d2)}</small></div>`).join('')+'</div>'}
 tgt.onclick=e=>{const b=e.target.closest('[data-g]');if(b){T.g=+b.dataset.g;drawT()}};
 document.getElementById('bead').onclick=e=>{if(rw.classList.contains('on'))return;const bd=e.currentTarget;bd.classList.remove('hit');void bd.offsetWidth;bd.classList.add('hit');T.c++;T.all++;{const h=S.get('thist',{}),k=dkey();h[k]=(h[k]||0)+1;const ks=Object.keys(h);if(ks.length>40)delete h[ks[0]];S.set('thist',h)}const hit=T.c%T.g===0;try{navigator.vibrate&&!hit&&navigator.vibrate(12)}catch(x){}drawT();if(hit){const r=T.c/T.g;setTimeout(()=>reward('tasbih',`${PH[T.p]} · ${ar(T.g)} مرة${r>1?' · الدورة '+ar(r):''}`),250)}};
@@ -1382,7 +1382,7 @@ try{
  const sh=document.getElementById('qrsh'),ra=document.createElement('audio');ra.preload='none';ra.setAttribute('playsinline','');document.body.appendChild(ra);
  const rs=document.getElementById('qrr'),ss=document.getElementById('qrs'),pb=document.getElementById('qrp'),bar=document.getElementById('qrbar'),tl=document.getElementById('qrt');
  rs.innerHTML=RC.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join('');ss.innerHTML=SN.map((n,i)=>`<option value="${i+1}">${ar(i+1)}. ${n}</option>`).join('');
- const st=S.get('qr',{r:0,s:1});rs.value=st.r;ss.value=st.s;
+ const st=S.get('qr',{r:0,s:1});rs.value=(st.r>=0&&st.r<RC.length)?Math.floor(st.r):0;ss.value=(st.s>=1&&st.s<=114)?Math.floor(st.s):1;
  const url=()=>RC[+rs.value][1]+String(ss.value).padStart(3,'0')+'.mp3';
  const ttl=()=>'سورة '+SN[ss.value-1]+' · '+RC[+rs.value][0];
  const ui=()=>{pb.dataset.st=ra.paused?'off':'on';pb.setAttribute('aria-label',ra.paused?'تشغيل':'إيقاف');document.getElementById('qrnow').textContent=ttl()};
