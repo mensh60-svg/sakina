@@ -491,6 +491,47 @@ main.wrap{padding-top:34px;padding-bottom:48px}
 .bead.hit::after{animation:bdr .5s ease-out}
 @keyframes bdr{0%{opacity:1;box-shadow:0 0 0 0 #3cc7bd99}100%{opacity:0;box-shadow:0 0 0 22px #3cc7bd00}}
 </style>
+<style>
+/* ===== زر الإذاعة: تصميم متحرك ===== */
+@property --ra{syntax:'<angle>';initial-value:0deg;inherits:false}
+.radio{position:relative;isolation:isolate;overflow:hidden;border:1.5px solid transparent!important;
+ background:linear-gradient(135deg,#1f5479,#12344f 60%,#0f2c44) padding-box,conic-gradient(from var(--ra),#3cc7bd,#f3c969 25%,#ffffff40 45%,#3cc7bd 70%,#f3c969 85%,#3cc7bd) border-box!important;
+ box-shadow:0 10px 28px #0005;animation:rar 7s linear infinite;transition:transform .2s,box-shadow .3s}
+.radio:hover{box-shadow:0 14px 34px #0007,0 0 0 1px #3cc7bd44}
+.radio[aria-pressed=true]{background:linear-gradient(135deg,#17615f,#124a5a 55%,#0f2c44) padding-box,conic-gradient(from var(--ra),#3cc7bd,#f3c969 25%,#ffffff70 45%,#3cc7bd 70%,#f3c969 85%,#3cc7bd) border-box!important;animation-duration:3s;box-shadow:0 10px 30px #1d9a9355}
+.radio::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 35%,#ffffff1c 50%,transparent 65%) 220% 0/250% 100% no-repeat;animation:rsh 5s ease-in-out infinite}
+.radio::before{content:"";position:absolute;z-index:-1;width:150px;height:150px;inset-inline-start:-40px;top:50%;margin-top:-75px;border-radius:50%;background:radial-gradient(circle,#f3c96933,transparent 65%);pointer-events:none;animation:rgl 3.5s ease-in-out infinite}
+.radio[aria-pressed=true]::before{background:radial-gradient(circle,#3cc7bd44,transparent 65%)}
+.rplay{position:relative;overflow:visible;background:radial-gradient(circle at 35% 28%,#fff1c9,#f3c969 50%,#d8963c)!important;color:#173f5f;box-shadow:0 6px 18px #0006,inset 0 -3px 6px #0002!important;transition:transform .3s cubic-bezier(.2,1.6,.4,1),background .3s}
+.radio:active .rplay{transform:scale(.88)}
+.rplay::before{content:"";position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(#f3c969 0 8%,transparent 8% 17%,#f3c969 17% 25%,transparent 25% 33%,#f3c969 33% 42%,transparent 42% 50%,#f3c969 50% 58%,transparent 58% 67%,#f3c969 67% 75%,transparent 75% 83%,#f3c969 83% 92%,transparent 92%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));opacity:.75;animation:rsp 10s linear infinite}
+.rplay::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;animation:rhalo 2.4s ease-out infinite}
+.radio[aria-pressed=true] .rplay{background:radial-gradient(circle at 35% 28%,#fff,#e7f7f5 55%,#bfe8e3)!important;color:#12524f}
+.radio[aria-pressed=true] .rplay::before{background:conic-gradient(#3cc7bd 0 8%,transparent 8% 17%,#3cc7bd 17% 25%,transparent 25% 33%,#3cc7bd 33% 42%,transparent 42% 50%,#3cc7bd 50% 58%,transparent 58% 67%,#3cc7bd 67% 75%,transparent 75% 83%,#3cc7bd 83% 92%,transparent 92%);opacity:1;animation-duration:3s}
+.radio[data-st=on] .rplay::after{animation:rwave 1.6s ease-out infinite}
+.radio[data-st=load] .rplay::after{animation:none}
+.ico svg{transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
+.radio[data-st=off] .ico svg,.radio[data-st=paused] .ico svg{animation:rnud 2.4s ease-in-out infinite}
+.live{box-shadow:0 0 0 0 #e5393577;animation:rlive 2s ease-out infinite}
+.live i{animation:rbl 1.2s ease-in-out infinite!important}
+.radio[data-st=on] .rname{background:linear-gradient(90deg,#fff 40%,#f3c969 50%,#fff 60%) 200% 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rsh 4s linear infinite}
+.eq{opacity:.85!important;gap:3px}
+.eq i{width:4px;border-radius:3px;background:linear-gradient(to top,#3cc7bd,#f3c969)!important;height:30%;animation:ridle 2.2s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.4s}.eq i:nth-child(3){animation-delay:-.8s}.eq i:nth-child(4){animation-delay:-1.2s}.eq i:nth-child(5){animation-delay:-1.6s}
+.radio[data-st=on] .eq i{animation:rbeat .9s ease-in-out infinite;height:70%}
+@keyframes rar{to{--ra:360deg}}
+@keyframes rsh{0%,60%{background-position:220% 0}100%{background-position:-120% 0}}
+@keyframes rgl{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes rsp{to{transform:rotate(360deg)}}
+@keyframes rhalo{0%{box-shadow:0 0 0 0 #f3c96988}100%{box-shadow:0 0 0 14px #f3c96900}}
+@keyframes rwave{0%{box-shadow:0 0 0 0 #3cc7bdaa,0 0 0 0 #3cc7bd66}100%{box-shadow:0 0 0 12px #3cc7bd00,0 0 0 22px #3cc7bd00}}
+@keyframes rnud{0%,70%,100%{transform:none}80%{transform:scale(1.18)}90%{transform:scale(.95)}}
+@keyframes rlive{0%{box-shadow:0 0 0 0 #e5393577}100%{box-shadow:0 0 0 8px #e5393500}}
+@keyframes ridle{0%,100%{transform:scaleY(.6)}50%{transform:scaleY(1.2)}}
+@keyframes rbeat{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1.25)}}
+.eq i{transform-origin:bottom}
+@media (prefers-reduced-motion:reduce){.radio,.radio *,.radio::before,.radio::after,.rplay::before,.rplay::after{animation:none!important}}
+</style>
 <script src="hls.min.js"></script>
 <script>
 {
