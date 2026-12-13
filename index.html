@@ -133,7 +133,7 @@ section.v{display:none}section.v.on{display:block}
 </style>
  <section class="v" id="v-duas">
   <div class="top"><div><h2>الأدعية</h2><p>من القرآن الكريم وصحيح السنة، ومع كل دعاء مصدره</p></div></div>
-  <div class="dd"><div class="k">دعاء اليوم</div><p id="ddt"></p><small id="dds"></small></div>
+  <div class="dd"><div class="k">دعاء اليوم</div><p id="ddt"></p><small id="dds"></small><button class="ddb" id="ddsh"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>مشاركة كصورة</button></div>
   <div class="chips2" id="dcat"></div>
   <div class="list" id="dl"></div>
  </section>
@@ -171,7 +171,7 @@ section.v{display:none}section.v.on{display:block}
   <div class="top"><div><h2>اليوم</h2><p>معلومة جديدة من المصادر المصرية الرسمية، وحكمة من القرآن والسنة مع تفسيرها وشرحها من المصادر</p></div></div>
   <div class="info" id="info"><div class="ik">معلومة اليوم</div><h3 id="it">جارٍ التحميل…</h3><p id="ix"></p><div class="is" id="is"></div></div>
   <div class="wz"><div class="k" id="wk"></div><p id="wt"></p><small id="ws"></small><div class="tf"><b id="wxl"></b><span id="wx"></span> <a id="wxa" target="_blank" rel="noopener">المصدر</a></div>
-   <div class="row"><button id="wprev">السابقة</button><button id="wnext">التالية</button><button id="wcopy">نسخ للمشاركة</button></div><div class="wbar"><i id="wbar"></i></div></div>
+   <div class="row"><button id="wprev">السابقة</button><button id="wnext">التالية</button><button id="wcopy">نسخ للمشاركة</button><button id="wimg" class="hl">مشاركة كصورة</button></div><div class="wbar"><i id="wbar"></i></div></div>
   <div id="archw" hidden><h3 class="sec">معلومات الأيام السابقة</h3><div class="arch" id="arch"></div></div>
   <h3 class="sec">كل الحكم</h3>
   <div class="wl" id="wl"></div>
@@ -249,6 +249,7 @@ footer a{color:var(--tq);font-weight:700}
  </footer>
 </main>
 
+<div class="sheet" id="shs" role="dialog" aria-modal="true" aria-labelledby="shh"><article class="shbox"><button class="x" id="shx" aria-label="إغلاق">×</button><h3 id="shh">مشاركة كصورة</h3><p class="shsub">اختر التصميم، ثم شارك الصورة أو احفظها</p><div class="shcv"><canvas id="shc" width="1080" height="1350"></canvas></div><div class="tpl" id="tpl"></div><div class="shact"><button id="shgo" class="pri">مشاركة</button><button id="shdl">حفظ الصورة</button></div><p class="shn" id="shn" role="status"></p></article></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh"><article id="sa"></article></div>
 
 <style>
@@ -350,6 +351,27 @@ main.wrap{padding-top:34px;padding-bottom:48px}
 @media(max-width:600px){.radio{width:100%;min-height:68px;gap:12px;padding:10px 12px 10px 14px;border-radius:20px}.rplay{width:48px;height:48px}.radio .rname{font-size:15.5px}.eq{height:22px}}
 @media (prefers-reduced-motion:reduce){.radio[data-st=on] .eq i{height:60%}}
 </style>
+<style>
+/* ===== مشاركة كصورة ===== */
+.ddb{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #ffffff40;background:#ffffff1a;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.wz .row button.hl{background:#f6c08a;color:#173f5f;border-color:#f6c08a}
+.du .m .imb{margin-inline-start:auto;background:var(--tqs);color:var(--tq);border-color:transparent}
+.du .m .imb+button{margin-inline-start:0}
+.wlb{display:inline-flex;margin:8px 0 2px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--tqs);color:var(--tq);font-weight:700;font-size:13.5px;cursor:pointer}
+.shbox{text-align:center}
+.shbox h3{font:700 28px/1.3 var(--q);color:var(--tq)}
+.shsub{margin:4px 0 10px;color:var(--soft);font-size:14.5px}
+.shcv{display:grid;place-items:center}
+.shcv canvas{width:min(100%,340px);height:auto;border-radius:16px;box-shadow:0 12px 40px #0004;background:#173f5f}
+.tpl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 6px}
+.tpl button{display:grid;justify-items:center;gap:6px;min-width:58px;padding:8px 6px;border-radius:14px;border:2px solid transparent;background:none;font-size:12.5px;font-weight:700;color:var(--soft);cursor:pointer}
+.tpl button i{width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}
+.tpl button[aria-pressed=true]{border-color:var(--tq);color:var(--tq);background:var(--tqs)}
+.shact{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.shact button{min-height:48px;padding:0 22px;border-radius:14px;border:1px solid var(--line);background:var(--bg);font-weight:800;font-size:16px;cursor:pointer}
+.shact .pri{background:var(--tq);border-color:var(--tq);color:#fff}
+.shn{min-height:20px;margin:8px 0 0;color:var(--soft);font-size:13.5px}
+</style>
 <script src="hls.min.js"></script>
 <script>
 {
@@ -448,7 +470,7 @@ let wi=doy%W.length;
 const WLB=t=>t==='قرآن'?'التفسير · من «التفسير الوسيط» للشيخ محمد سيد طنطاوي، شيخ الأزهر':'الشرح · من «الموسوعة الحديثية» بموقع الدرر السنية';
 function drawW(){const w=W[wi];document.getElementById('wxl').textContent=WLB(w[2]);document.getElementById('wx').textContent=w[3];document.getElementById('wxa').href=w[4];wk.textContent=(wi===doy%W.length?'حكمة اليوم · ':'')+(w[2]==='قرآن'?'من القرآن الكريم':'من السنة النبوية');wt.textContent=w[0];ws.textContent=w[1]}
 const wk=document.getElementById('wk'),wt=document.getElementById('wt'),ws=document.getElementById('ws');
-document.getElementById('wl').innerHTML=W.map(w=>`<div><p>${w[0]}</p><small>${w[1]}</small><details><summary>${w[2]==='قرآن'?'التفسير':'الشرح'}</summary>${w[3]} <a href="${w[4]}" target="_blank" rel="noopener">المصدر</a></details></div>`).join('');
+document.getElementById('wl').innerHTML=W.map((w,i)=>`<div><p>${w[0]}</p><small>${w[1]}</small><button class="wlb" data-wi="${i}">مشاركة كصورة</button><details><summary>${w[2]==='قرآن'?'التفسير':'الشرح'}</summary>${w[3]} <a href="${w[4]}" target="_blank" rel="noopener">المصدر</a></details></div>`).join('');
 /* تتبدل الحكمة تلقائيًا كل ٢٠ ثانية */
 const WT=35000;let wt0=Date.now(),wHold=0;const wbar=document.getElementById('wbar');
 function stepW(d){wt.classList.add('fade');setTimeout(()=>{wi=(wi+d+W.length)%W.length;drawW();wt.classList.remove('fade')},380);wt0=Date.now()}
@@ -497,11 +519,62 @@ let dcat=S.get('dcat','all');
 const dd=D[doy%D.length];document.getElementById('ddt').textContent=dd[0];document.getElementById('dds').textContent=dd[1]+(dd[3]?' · '+dd[3]:'');
 function drawD(){
  document.getElementById('dcat').innerHTML=DC.map(c=>`<button data-c="${c[0]}" aria-pressed="${c[0]===dcat}">${c[1]}</button>`).join('');
- document.getElementById('dl').innerHTML=D.map((x,i)=>[x,i]).filter(([x])=>dcat==='all'||x[2]===dcat).map(([x,i])=>`<div class="du">${x[3]?`<span class="oc">${x[3]}</span>`:''}<p>${x[0]}</p><div class="m"><span>${x[1]}</span><button data-cp="${i}">نسخ</button></div></div>`).join('');
+ document.getElementById('dl').innerHTML=D.map((x,i)=>[x,i]).filter(([x])=>dcat==='all'||x[2]===dcat).map(([x,i])=>`<div class="du">${x[3]?`<span class="oc">${x[3]}</span>`:''}<p>${x[0]}</p><div class="m"><span>${x[1]}</span><button data-im="${i}" class="imb">صورة</button><button data-cp="${i}">نسخ</button></div></div>`).join('');
 }
 document.getElementById('dcat').onclick=e=>{const b=e.target.closest('[data-c]');if(b){dcat=b.dataset.c;S.set('dcat',dcat);drawD()}};
-document.getElementById('dl').onclick=async e=>{const b=e.target.closest('[data-cp]');if(!b)return;const x=D[b.dataset.cp];try{await navigator.clipboard.writeText(x[0]+'\n'+x[1]+'\n— من تطبيق سكينة');b.textContent='تم النسخ ✓'}catch(err){b.textContent='تعذّر النسخ'}setTimeout(()=>b.textContent='نسخ',1600)};
+document.getElementById('dl').onclick=async e=>{const im=e.target.closest('[data-im]');if(im){const x=D[im.dataset.im];openShare({k:'دعاء',t:x[0],s:x[1]+(x[3]?' · '+x[3]:'')});return}const b=e.target.closest('[data-cp]');if(!b)return;const x=D[b.dataset.cp];try{await navigator.clipboard.writeText(x[0]+'\n'+x[1]+'\n— من تطبيق سكينة');b.textContent='تم النسخ ✓'}catch(err){b.textContent='تعذّر النسخ'}setTimeout(()=>b.textContent='نسخ',1600)};
 drawD();
+
+/* ===== مشاركة الدعاء أو الحكمة كصورة ===== */
+const SH=document.getElementById('shs'),SC=document.getElementById('shc'),SX=SC.getContext('2d'),SN=document.getElementById('shn');
+const TP=[
+ {n:'لازوردي',sw:'linear-gradient(135deg,#225d8a,#0d263d)',tx:'#ffffff',ac:'#f6c08a',sb:'#9fe3dc'},
+ {n:'فجر',sw:'linear-gradient(180deg,#fde2c7,#f4b2a2,#c9b6e4)',tx:'#3a2340',ac:'#b3476b',sb:'#6b4a5e'},
+ {n:'زمردي',sw:'linear-gradient(135deg,#127065,#062b28)',tx:'#ffffff',ac:'#e9c46a',sb:'#bfe5dc'},
+ {n:'ورقي',sw:'linear-gradient(135deg,#f8efdb,#ead9b5)',tx:'#2b2118',ac:'#8a6a3d',sb:'#6d5a43'},
+ {n:'ليلي',sw:'linear-gradient(180deg,#0b1026,#1d2c5c)',tx:'#ffffff',ac:'#f6c08a',sb:'#b9c4e6'}];
+let shItem=null,shT=Math.min(4,Math.max(0,+S.get('shT',0)||0));
+document.getElementById('tpl').innerHTML=TP.map((t,i)=>`<button data-t="${i}" aria-pressed="${i===shT}"><i style="background:${t.sw}"></i>${t.n}</button>`).join('');
+function rnd(seed){let x=seed;return()=>(x=(x*16807)%2147483647)/2147483647}
+function star8(c,x,y,r,fill,stroke,lw){c.save();c.translate(x,y);for(const rot of[0,Math.PI/4]){c.beginPath();for(let k=0;k<4;k++){const a=rot+Math.PI/4+k*Math.PI/2;k?c.lineTo(r*Math.cos(a),r*Math.sin(a)):c.moveTo(r*Math.cos(a),r*Math.sin(a))}c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw||2;c.stroke()}}c.restore()}
+function logo(c,x,y,r){c.save();const g=c.createRadialGradient(x,y-r*.2,r*.1,x,y,r*1.4);g.addColorStop(0,'#225d8a');g.addColorStop(1,'#0d263d');c.fillStyle=g;rr(c,x-r,y-r,r*2,r*2,r*.45);c.fill();star8(c,x,y,r*.6,'#2fb7ad');c.beginPath();c.arc(x,y,r*.34,0,7);c.fillStyle='#163f5f';c.fill();c.beginPath();c.arc(x-r*.02,y,r*.23,0,7);c.fillStyle='#f6c08a';c.fill();c.beginPath();c.arc(x+r*.07,y-r*.065,r*.2,0,7);c.fillStyle='#163f5f';c.fill();c.restore()}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function bg(c,t,W,H){const R=rnd(7);
+ if(t===0){const g=c.createRadialGradient(W/2,H*.35,80,W/2,H/2,H*.85);g.addColorStop(0,'#235f8c');g.addColorStop(1,'#0b2236');c.fillStyle=g;c.fillRect(0,0,W,H);for(let y=60;y<H;y+=150)for(let x=(y/150%2)*75;x<W+75;x+=150)star8(c,x,y,44,null,'rgba(255,255,255,.05)',2)}
+ if(t===1){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#fde4c8');g.addColorStop(.55,'#f6b9a6');g.addColorStop(1,'#c7b5e6');c.fillStyle=g;c.fillRect(0,0,W,H);const s=c.createRadialGradient(W/2,150,10,W/2,150,420);s.addColorStop(0,'rgba(255,250,235,.95)');s.addColorStop(1,'rgba(255,250,235,0)');c.fillStyle=s;c.fillRect(0,0,W,620);c.strokeStyle='rgba(179,71,107,.12)';c.lineWidth=2;for(let k=0;k<4;k++){c.beginPath();c.arc(W/2,H+260,520+k*90,Math.PI,2*Math.PI);c.stroke()}}
+ if(t===2){const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#137468');g.addColorStop(1,'#052724');c.fillStyle=g;c.fillRect(0,0,W,H);c.strokeStyle='rgba(233,196,106,.55)';c.lineWidth=3;for(const[cx,cy,a]of[[0,0,0],[W,0,Math.PI/2],[W,H,Math.PI],[0,H,1.5*Math.PI]]){for(let k=1;k<=4;k++){c.beginPath();c.arc(cx,cy,60+k*42,a,a+Math.PI/2);c.stroke()}}star8(c,W/2,H/2,520,null,'rgba(255,255,255,.04)',3)}
+ if(t===3){c.fillStyle='#f6ecd6';c.fillRect(0,0,W,H);for(let k=0;k<5000;k++){c.fillStyle=`rgba(120,90,50,${R()*.06})`;c.fillRect(R()*W,R()*H,2,2)}c.strokeStyle='#8a6a3d';c.lineWidth=4;rr(c,42,42,W-84,H-84,26);c.stroke();c.lineWidth=1.6;rr(c,60,60,W-120,H-120,18);c.stroke();for(const[x,y]of[[60,60],[W-60,60],[60,H-60],[W-60,H-60]])star8(c,x,y,22,'#f6ecd6','#8a6a3d',2.5)}
+ if(t===4){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0a0f25');g.addColorStop(1,'#1f2f60');c.fillStyle=g;c.fillRect(0,0,W,H);for(let k=0;k<160;k++){c.fillStyle=`rgba(255,255,255,${.25+R()*.65})`;c.beginPath();c.arc(R()*W,R()*H*.8,R()*2.6+.4,0,7);c.fill()}c.beginPath();c.arc(W-170,170,74,0,7);c.fillStyle='#f6d9a8';c.fill();c.beginPath();c.arc(W-140,150,66,0,7);c.fillStyle='#0d1430';c.fill()}
+}
+function wrap(c,txt,max){const w=txt.split(/\s+/);const L=[];let cur='';for(const x of w){const t=cur?cur+' '+x:x;if(c.measureText(t).width>max&&cur){L.push(cur);cur=x}else cur=t}if(cur)L.push(cur);return L}
+function drawShare(){if(!shItem)return;const c=SX,W=1080,H=1350,t=TP[shT];c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);bg(c,shT,W,H);
+ c.direction='rtl';c.textAlign='center';c.textBaseline='middle';
+ if(shT!==3){c.strokeStyle=t.ac;c.globalAlpha=.55;c.lineWidth=3;rr(c,48,48,W-96,H-96,34);c.stroke();c.globalAlpha=1}
+ // label
+ c.font='800 34px Tajawal, sans-serif';const lab=shItem.k;const lw=c.measureText(lab).width+64;c.fillStyle=t.ac;c.globalAlpha=shT===1||shT===3?.14:.18;rr(c,W/2-lw/2,128,lw,62,31);c.fill();c.globalAlpha=1;c.fillStyle=t.ac;c.fillText(lab,W/2,160);
+ star8(c,W/2,236,16,t.ac);c.fillStyle=t.ac;c.fillRect(W/2-150,234,110,3);c.fillRect(W/2+40,234,110,3);
+ // main text: fit
+ const top=290,bot=1010,maxW=820;let fs=74,L,lh;for(;fs>=34;fs-=2){c.font=`700 ${fs}px Amiri, serif`;L=wrap(c,shItem.t,maxW);lh=fs*1.9;if(L.length*lh<=bot-top)break}
+ const total=L.length*lh;let y=top+(bot-top-total)/2+lh/2;c.fillStyle=t.tx;c.font=`700 ${fs}px Amiri, serif`;for(const ln of L){c.fillText(ln,W/2,y);y+=lh}
+ // source
+ c.font='500 32px Tajawal, sans-serif';c.fillStyle=t.sb;const sl=wrap(c,shItem.s,840);let sy=Math.min(y+24,1080);for(const ln of sl.slice(0,2)){c.fillText(ln,W/2,sy);sy+=46}
+ // footer
+ c.globalAlpha=.35;c.fillStyle=t.tx;c.fillRect(W/2-200,1150,400,2);c.globalAlpha=1;
+ c.font='700 50px Amiri, serif';const nm='سَكينة';const nw=c.measureText(nm).width;const gx=W/2+(nw+80)/2-34;logo(c,gx,1218,34);c.fillStyle=t.tx;c.textAlign='right';c.fillText(nm,gx-50,1214);c.textAlign='center';
+ c.font='500 26px Tajawal, sans-serif';c.fillStyle=t.sb;c.fillText('أذكار وحكم تطمئن بها القلوب',W/2,1278)}
+async function openShare(item){shItem=item;SN.textContent='';SH.classList.add('on');try{const tx=item.t+' سَكينة ۝١٢٣٤٥٦٧٨٩٠',ts=item.k+' '+item.s+' أذكار وحكم تطمئن بها القلوب';await Promise.all([document.fonts.load('700 60px Amiri',tx),document.fonts.load('800 30px Tajawal',ts),document.fonts.load('500 30px Tajawal',ts)])}catch(x){}drawShare();document.getElementById('shx').focus()}
+const closeSh=()=>SH.classList.remove('on');
+SH.onclick=e=>{if(e.target===SH||e.target.id==='shx')closeSh()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&SH.classList.contains('on'))closeSh()});
+document.getElementById('tpl').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;shT=+b.dataset.t;S.set('shT',shT);document.querySelectorAll('#tpl button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawShare()};
+const blobP=()=>new Promise(r=>SC.toBlob(r,'image/png'));
+function save(b){const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='sakina.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);SN.textContent='تم حفظ الصورة ✓'}
+document.getElementById('shdl').onclick=async()=>{const b=await blobP();if(b)save(b)};
+document.getElementById('shgo').onclick=async()=>{const b=await blobP();if(!b)return;const file=new File([b],'sakina.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'من تطبيق سكينة',text:shItem.t+'\n'+shItem.s+'\n— من تطبيق سكينة'});SN.textContent='تمت المشاركة ✓'}else{save(b);SN.textContent='المشاركة غير متاحة هنا، فحفظنا الصورة لتشاركها ✓'}}catch(x){if(x&&x.name!=='AbortError'){save(b)}}};
+const wlab=w=>'حكمة · '+(w[2]==='قرآن'?'من القرآن الكريم':'من السنة النبوية');
+document.getElementById('wimg').onclick=()=>{const w=W[wi];openShare({k:wlab(w),t:w[0],s:w[1]})};
+document.getElementById('wl').addEventListener('click',e=>{const b=e.target.closest('[data-wi]');if(!b)return;const w=W[+b.dataset.wi];openShare({k:wlab(w),t:w[0],s:w[1]})});
+document.getElementById('ddsh').onclick=()=>openShare({k:'دعاء اليوم',t:dd[0],s:dd[1]+(dd[3]?' · '+dd[3]:'')});
 
 /* ===== قصص الأنبياء ===== */
 const P=[
