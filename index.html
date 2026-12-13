@@ -78,7 +78,7 @@ nav.tabs a[aria-current]{color:var(--tq);font-weight:800}
   <div class="hero"><blockquote>﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ۝٢٨ ﴾</blockquote><cite>سورة الرعد، الآية ٢٨ · <span id="hijri"></span></cite>
    <div class="player"><button class="radio" id="rbtn" aria-pressed="false" aria-label="تشغيل أو إيقاف إذاعة القرآن الكريم"><span class="rplay"><span class="ico" id="rico"></span></span><span class="rtxt"><span class="rtop"><span class="live"><i></i>مباشر</span><span id="rlbl">اضغط للاستماع</span></span><b class="rname">إذاعة القرآن الكريم من القاهرة</b></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
       <a class="rfall" id="rfall" href="https://misrquran.gov.eg" target="_blank" rel="noopener" hidden>تعذّر التشغيل، افتح موقع الإذاعة</a></div>
- <a class="mbar" href="#mood"><span class="mbi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span class="mbt"><b>إزيك النهارده؟</b><small>اختار حالتك، ونختارلك آيات وأدعية تناسبك</small></span><span class="mba" aria-hidden="true">‹</span></a></div>
+ <a class="mbar" href="#mood" hidden><span class="mbi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span class="mbt"><b>إزيك النهارده؟</b><small>اختار حالتك، ونختارلك آيات وأدعية تناسبك</small></span><span class="mba" aria-hidden="true">‹</span></a></div>
  </div>
 </header>
 <nav class="tabs" id="tabs">
@@ -248,6 +248,7 @@ section.v{display:none}section.v.on{display:block}
 .sc small{color:var(--soft);font-size:13px}
 </style>
  <style>
+.mbar[hidden]{display:none!important}
 .mbar{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:18px;background:#ffffff14;border:1px solid #ffffff2a;color:#fff;text-decoration:none;transition:background .2s,transform .2s}
 .mbar:hover{background:#ffffff22}.mbar:active{transform:scale(.98)}
 .mbi{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#f3c969,#e79a5b);color:#5a2b14;animation:mbp 2.8s ease-in-out infinite}
@@ -280,7 +281,7 @@ section.v{display:none}section.v.on{display:block}
 .mnote{color:var(--soft);font-size:13.5px;text-align:center;margin-top:12px}
 @media (prefers-reduced-motion:reduce){.mbi{animation:none}}
 </style>
-<section class="v" id="v-mood">
+<section class="v" id="v-mood" hidden>
   <div class="top"><div><h2>حالتي</h2><p>إنت حاسس بإيه دلوقتي؟ اختار، ونختارلك من القرآن والسنة ما يناسبك</p></div></div>
   <div class="mg" id="mg" role="group" aria-label="اختر حالتك"></div>
   <div id="mout"></div>
@@ -1061,7 +1062,8 @@ if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWo
 setInterval(()=>{fetch('daily.json?'+Date.now()).then(r=>r.json()).then(arr=>{const L=(Array.isArray(arr)?arr:[]).filter(x=>x&&x.title&&x.date<=ymd).sort((x,y)=>x.date<y.date?1:-1);if(L[0]&&L[0].title!==it.textContent)location.hash.slice(1)==='wisdom'&&!radioOn()?location.reload():(pendingReload=true)}).catch(()=>{})},3600000);
 
 /* ===== التنقل والإعدادات ===== */
-const V=['morning','evening','duas','wisdom','prophets','tasbih','sources','mood'];
+/* قسم «حالتي» موقوف مؤقتًا للمراجعة: أعد 'mood' للقائمة وأزل hidden من .mbar لتفعيله */
+const V=['morning','evening','duas','wisdom','prophets','tasbih','sources'];
 function period(){const h=new Date().getHours();return h>=15||h<4?'evening':'morning'}
 function route(){const h=location.hash.slice(1),v=V.includes(h)?h:period();track('/'+v,VT[v]||v);
  V.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
