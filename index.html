@@ -65,6 +65,7 @@ nav.tabs a[aria-current]{color:var(--tq);font-weight:800}
   </div>
   <div class="hero"><blockquote>﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ۝٢٨ ﴾</blockquote><cite>سورة الرعد، الآية ٢٨ · <span id="hijri"></span></cite>
    <div class="player"><button class="radio" id="rbtn" aria-pressed="false"><span class="dot"></span><span class="ico" id="rico">▶</span><span><b>بث مباشر</b> <span id="rlbl">إذاعة القرآن الكريم من القاهرة</span></span></button>
+   <label class="rauto"><input type="checkbox" id="rauto"> تشغيل تلقائي عند الفتح</label>
    <input type="range" id="rvol" min="0" max="1" step="0.05" value="1" aria-label="مستوى الصوت">
    <a class="rfall" id="rfall" href="https://misrquran.gov.eg" target="_blank" rel="noopener" hidden>تعذّر التشغيل، افتح موقع الإذاعة</a></div></div>
  </div>
@@ -225,6 +226,31 @@ footer a{color:var(--tq);font-weight:700}
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh"><article id="sa"></article></div>
 
+<style>
+/* ضبط المسافات حتى لا يلتصق النص بالحواف */
+h1,h2,h3{text-wrap:balance}
+.wrap{padding-inline:max(20px,env(safe-area-inset-left)) max(20px,env(safe-area-inset-right))}
+.hd h1{line-height:1.3}
+.hero blockquote{font-size:clamp(22px,6vw,36px);line-height:1.75}
+main{padding-top:30px}
+.top{margin-bottom:18px;row-gap:14px}.top h2{line-height:1.4}.top p{line-height:1.6}
+.dk{padding:22px 22px 16px}.dk .t{line-height:2.15;margin-bottom:12px}
+.note{padding:14px 18px}
+.wz{padding:28px 22px}.wz p{line-height:1.95}
+.info{padding:24px 22px 20px}.info h3{line-height:1.5}
+.sc,.pc,.wl div{padding:20px}
+.sheet article{padding-inline:24px}
+.ico,.dot{flex:none}
+.rauto{display:inline-flex;align-items:center;gap:8px;color:#cfe6ea;font-size:14px;min-height:44px;cursor:pointer}
+.rauto input{width:20px;height:20px;margin:0;accent-color:#3cc7bd}
+@media(max-width:600px){
+ .player{flex-direction:column;align-items:stretch;gap:6px}
+ .radio{width:100%;font-size:14px}
+ .radio>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ #rvol{display:none}
+ .top h2{font-size:28px}
+}
+</style>
 <script src="hls.min.js"></script>
 <script>
 {
@@ -369,20 +395,33 @@ fetch('daily.json?'+Date.now()).then(r=>r.json()).then(arr=>{
 /* ===== مشغّل الإذاعة ===== */
 const STREAM='https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eDj2EPG1TJSZ96I3501GHL8PEQn19iEPIDOufl8yq2RY/a_8zddwpw4qxwk.m3u8';
 const rbtn=document.getElementById('rbtn'),rico=document.getElementById('rico'),rlbl=document.getElementById('rlbl'),rfall=document.getElementById('rfall');
-let au=null,hls=null,vol=1,sess=0;
-const ui=st=>{const on=st!=='off';rbtn.setAttribute('aria-pressed',on);rico.textContent=on?'❚❚':'▶';rlbl.textContent=st==='load'?'جارٍ الاتصال…':st==='on'?'يُبث الآن · اضغط للإيقاف':'إذاعة القرآن الكريم من القاهرة'};
-function stop(){sess++;if(hls){hls.destroy();hls=null}if(au){au.pause();au=null}ui('off')}
+let au=null,hls=null,vol=1,sess=0,waitG=null;
+const ui=st=>{const on=st==='on'||st==='load';rbtn.setAttribute('aria-pressed',on);rico.textContent=on?'❚❚':'▶';rlbl.textContent=st==='load'?'جارٍ الاتصال…':st==='on'?'يُبث الآن · اضغط للإيقاف':st==='tap'?'المس الشاشة لبدء البث':'إذاعة القرآن الكريم من القاهرة'};
+function clearWait(){if(waitG){removeEventListener('pointerdown',waitG,true);removeEventListener('keydown',waitG,true);waitG=null}}
+function stop(){sess++;clearWait();if(hls){hls.destroy();hls=null}if(au){au.pause();au=null}ui('off')}
 function fail(){stop();rfall.hidden=false}
-async function start(){
- const my=++sess;rfall.hidden=true;ui('load');
- au=new Audio();au.volume=vol;
- if(window.Hls&&Hls.isSupported()){hls=new Hls({liveDurationInfinity:true});hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal&&my===sess)fail()});hls.loadSource(STREAM);hls.attachMedia(au)}
- else if(au.canPlayType('application/vnd.apple.mpegurl')){au.src=STREAM;au.onerror=()=>{if(my===sess)fail()}}
+/* ينتظر أول لمسة من المستخدم إذا منع المتصفح التشغيل التلقائي */
+function waitGesture(){stop();ui('tap');waitG=e=>{if(e.target.closest&&e.target.closest('#rbtn,.rauto'))return;clearWait();start()};addEventListener('pointerdown',waitG,true);addEventListener('keydown',waitG,true)}
+async function start(auto){
+ clearWait();const my=++sess;rfall.hidden=true;ui('load');
+ au=new Audio();au.volume=vol;au.preload='auto';
+ if(window.Hls&&Hls.isSupported()){
+  /* إعدادات البث اللحظي: البقاء قرب الحافة الحية للبث */
+  hls=new Hls({lowLatencyMode:true,liveSyncDurationCount:2,liveMaxLatencyDurationCount:4,maxBufferLength:12,backBufferLength:0,maxLiveSyncPlaybackRate:1.1});
+  hls.on(Hls.Events.ERROR,(e,d)=>{if(!d.fatal||my!==sess)return;if(d.type===Hls.ErrorTypes.NETWORK_ERROR&&d.details!=='manifestLoadError'){hls.startLoad()}else if(d.type===Hls.ErrorTypes.MEDIA_ERROR){hls.recoverMediaError()}else fail()});
+  hls.loadSource(STREAM);hls.attachMedia(au);
+ }else if(au.canPlayType('application/vnd.apple.mpegurl')){au.src=STREAM;au.onerror=()=>{if(my===sess)fail()}}
  else{fail();return}
  au.onplaying=()=>{if(my===sess)ui('on')};
- try{await au.play()}catch(e){if(my===sess)fail()}
+ try{await au.play()}catch(e){if(my!==sess)return;if(e&&e.name==='NotAllowedError'){waitGesture()}else fail()}
 }
-rbtn.onclick=()=>{if(au)stop();else start()};
+rbtn.onclick=()=>{if(au||waitG)stop();else start()};
+/* عند الرجوع للتطبيق بعد توقف طويل: القفز للحظة الحالية من البث */
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&au&&hls&&hls.liveSyncPosition&&au.currentTime<hls.liveSyncPosition-15)au.currentTime=hls.liveSyncPosition});
+const rauto=document.getElementById('rauto');
+rauto.checked=S.get('autoRadio',true);
+rauto.onchange=()=>{S.set('autoRadio',rauto.checked);if(rauto.checked&&!au&&!waitG)start()};
+if(rauto.checked)start(true);
 document.getElementById('rvol').oninput=e=>{vol=+e.target.value;if(au)au.volume=vol};
 if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'إذاعة القرآن الكريم من القاهرة',artist:'سكينة',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});navigator.mediaSession.setActionHandler('pause',()=>{if(au)stop()});navigator.mediaSession.setActionHandler('play',()=>{if(!au)start()})}
 
