@@ -28,6 +28,14 @@ h1,h2,h3{line-height:1.15;margin:0}
 </style>
 </head>
 <body>
+<div class="rw" id="rw" role="dialog" aria-modal="true" aria-labelledby="rwh"><article>
+ <div class="rwsp" id="rwsp" aria-hidden="true"></div>
+ <div class="rwst" aria-hidden="true"><svg viewBox="0 0 100 100"><g fill="none" stroke="#3cc7bd" stroke-width="3"><rect x="22" y="22" width="56" height="56" rx="6"/><rect x="22" y="22" width="56" height="56" rx="6" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="22" fill="#ffffff14" stroke="#f3c969" stroke-width="2"/></svg><b>✦</b></div>
+ <h3 id="rwh"></h3><p class="rwk" id="rwk"></p>
+ <blockquote id="rwq"></blockquote><div class="rws" id="rws"></div>
+ <div class="rwn" id="rwn"></div>
+ <button id="rwx">الحمد لله</button>
+</article></div>
 
 <style>
 header{background:var(--lap);color:#fff;position:relative;overflow:hidden;padding-top:env(safe-area-inset-top)}
@@ -375,6 +383,32 @@ main.wrap{padding-top:34px;padding-bottom:48px}
 .shact .pri{background:var(--tq);border-color:var(--tq);color:#fff}
 .shn{min-height:20px;margin:8px 0 0;color:var(--soft);font-size:13.5px}
 </style>
+<style>
+.rw{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:20px;background:#04131bcc;backdrop-filter:blur(3px)}
+.rw.on{display:grid;animation:rwf .35s ease}
+.rw article{position:relative;width:min(420px,100%);background:linear-gradient(160deg,#173f5f,#0f2d44 70%);color:#fff;border-radius:28px;padding:34px 24px 22px;text-align:center;box-shadow:0 24px 60px #0008;overflow:hidden;animation:rwp .55s cubic-bezier(.2,1.4,.4,1)}
+.rw article::before{content:"";position:absolute;inset:-40% -40% auto;height:120%;background:radial-gradient(circle,#3cc7bd33,transparent 60%);pointer-events:none}
+.rwst{position:relative;width:96px;height:96px;margin:0 auto 6px}
+.rwst svg{width:100%;height:100%;animation:rws 8s linear infinite}
+.rwst b{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;color:#f3c969}
+.rwsp{position:absolute;left:50%;top:80px;width:0;height:0}
+.rwsp i{position:absolute;width:7px;height:7px;border-radius:50%;background:#f3c969;opacity:0;animation:rwb 1.3s ease-out forwards}
+.rwsp i:nth-child(3n){background:#3cc7bd;width:5px;height:5px}
+.rwsp i:nth-child(4n){background:#fff;width:4px;height:4px}
+.rw h3{position:relative;margin:4px 0 2px;font:700 26px/1.5 var(--q);color:#f3c969}
+.rw .rwk{position:relative;margin:0 0 14px;font-size:17px;line-height:1.8;color:#e6f1ef}
+.rw blockquote{position:relative;margin:0 0 6px;padding:14px 14px 10px;border-radius:18px;background:#ffffff12;font:700 calc(21px*var(--fs))/1.95 var(--q)}
+.rw .rws{position:relative;font-size:13.5px;color:#9fe3dc;margin-bottom:12px}
+.rw .rwn{position:relative;display:inline-flex;gap:6px;align-items:center;font-size:14.5px;background:#f3c96922;color:#f3c969;border-radius:99px;padding:5px 14px;margin-bottom:16px}
+.rw .rwn:empty{display:none}
+.rw button{position:relative;width:100%;min-height:50px;border:0;border-radius:16px;background:#f3c969;color:#173f5f;font:800 18px Tajawal,sans-serif;cursor:pointer}
+.rw button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@keyframes rwf{from{opacity:0}}
+@keyframes rwp{from{transform:scale(.7) translateY(30px);opacity:0}}
+@keyframes rws{to{transform:rotate(360deg)}}
+@keyframes rwb{0%{opacity:1;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1)}}
+@media (prefers-reduced-motion:reduce){.rw article,.rwst svg,.rwsp i,.rw.on{animation:none!important}.rwsp{display:none}}
+</style>
 <script src="hls.min.js"></script>
 <script>
 {
@@ -418,9 +452,50 @@ function drawAdhkar(k){
  document.getElementById('f-'+k).classList.toggle('on',got>=tot);
 }
 document.addEventListener('click',e=>{
- const b=e.target.closest('.dk');if(b){const k=b.dataset.k,i=b.dataset.i,z=LIST[k][i];prog[k][i]=Math.min((prog[k][i]||0)+1,z.c);try{navigator.vibrate&&navigator.vibrate(prog[k][i]>=z.c?[30,40,30]:15)}catch(x){}S.set('prog',prog);drawAdhkar(k);return}
+ const b=e.target.closest('.dk');if(b){const k=b.dataset.k,i=b.dataset.i,z=LIST[k][i],was=adDone(k);prog[k][i]=Math.min((prog[k][i]||0)+1,z.c);try{navigator.vibrate&&navigator.vibrate(prog[k][i]>=z.c?[30,40,30]:15)}catch(x){}S.set('prog',prog);drawAdhkar(k);if(!was&&adDone(k)){const n=streak(k);setTimeout(()=>reward(k,n>1?`✦ ${ar(n)} أيام متتالية`:''),350)}return}
  const r=e.target.closest('[data-reset]');if(r){prog[r.dataset.reset]={};S.set('prog',prog);drawAdhkar(r.dataset.reset)}
 });
+
+
+/* ===== مكافأة الإتمام ===== */
+const RQ=[
+ ['﴿ وَالذَّاكِرِينَ اللَّهَ كَثِيرًا وَالذَّاكِرَاتِ أَعَدَّ اللَّهُ لَهُم مَّغْفِرَةً وَأَجْرًا عَظِيمًا ۝٣٥ ﴾','سورة الأحزاب، من الآية ٣٥'],
+ ['﴿ فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ ۝١٥٢ ﴾','سورة البقرة، الآية ١٥٢'],
+ ['﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ۝٢٨ ﴾','سورة الرعد، من الآية ٢٨'],
+ ['﴿ وَلَذِكْرُ اللَّهِ أَكْبَرُ ۝٤٥ ﴾','سورة العنكبوت، من الآية ٤٥'],
+ ['«يقول الله تعالى: أنا عند ظنّ عبدي بي، وأنا معه إذا ذكرني»','متفق عليه'],
+ ['«سبق المفرِّدون» قالوا: وما المفرِّدون يا رسول الله؟ قال: «الذاكرون الله كثيرًا والذاكرات»','صحيح مسلم'],
+ ['«أحبُّ الكلام إلى الله أربع: سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر»','صحيح مسلم'],
+ ['«كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن: سبحان الله وبحمده، سبحان الله العظيم»','متفق عليه']
+];
+const RQK={morning:['﴿ فَسُبْحَانَ اللَّهِ حِينَ تُمْسُونَ وَحِينَ تُصْبِحُونَ ۝١٧ ﴾','سورة الروم، الآية ١٧'],evening:['﴿ وَسَبِّحُوهُ بُكْرَةً وَأَصِيلًا ۝٤٢ ﴾','سورة الأحزاب، الآية ٤٢']};
+const RW={
+ morning:{h:'أحسنت، أتممت أذكار الصباح',k:['جعل الله يومك نورًا وبركة، وكتب لك فيه الخير كله','بدأت يومك بذكر الله، فبارك الله لك في ساعاته','حفظك الله في يومك، وفتح لك أبواب رزقه ورحمته','تقبّل الله منك، وجعل صباحك سكينة وطمأنينة']},
+ evening:{h:'أحسنت، أتممت أذكار المساء',k:['أمسيت في حفظ الله وكنفه، نوّر الله ليلتك','تقبّل الله ذكرك، وجعل ليلتك سكينة وطمأنينة','ختمت يومك بذكر الله، فختم الله لك بالخير','بارك الله في مسائك، وأنام عينك قريرة مطمئنة']},
+ tasbih:{h:'ما شاء الله، أتممت هدف التسبيح',k:['تقبّل الله تسبيحك، وجعله في ميزان حسناتك','ما أجمل لسانًا رطبًا بذكر الله، زادك الله نورًا','زادك الله قربًا ومحبة، وأثقل به ميزانك','جعل الله هذا الذكر أنيسًا لك وشفيعًا']}
+};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const dkey=()=>{const n=new Date();return `${n.getFullYear()}-${n.getMonth()+1}-${n.getDate()}`};
+function streak(k){const st=S.get('streak',{}),t=dkey(),y=new Date();y.setDate(y.getDate()-1);const yk=`${y.getFullYear()}-${y.getMonth()+1}-${y.getDate()}`;const o=st[k]||{};if(o.last!==t){o.n=o.last===yk?(o.n||0)+1:1;o.last=t;st[k]=o;S.set('streak',st)}return o.n}
+const rw=document.getElementById('rw');let rwAt=0,rwBack=null;
+function reward(k,extra){
+ const R=RW[k],q=(k!=='tasbih'&&Math.random()<.35)?RQK[k]:pick(RQ);
+ document.getElementById('rwh').textContent=R.h;
+ document.getElementById('rwk').textContent=pick(R.k);
+ document.getElementById('rwq').textContent=q[0];
+ document.getElementById('rws').textContent=q[1];
+ document.getElementById('rwn').textContent=extra||'';
+ const sp=document.getElementById('rwsp');sp.innerHTML='';
+ for(let i=0;i<22;i++){const a=i/22*Math.PI*2,d=70+Math.random()*90,e=document.createElement('i');e.style.setProperty('--x',Math.cos(a)*d+'px');e.style.setProperty('--y',Math.sin(a)*d+'px');e.style.animationDelay=(Math.random()*.25)+'s';sp.appendChild(e)}
+ rwBack=document.activeElement;rw.classList.add('on');rwAt=Date.now();
+ try{navigator.vibrate&&navigator.vibrate([60,80,60,80,120])}catch(x){}
+ setTimeout(()=>document.getElementById('rwx').focus({preventScroll:true}),50);
+}
+function rwClose(){if(Date.now()-rwAt<700)return;rw.classList.remove('on');try{rwBack&&rwBack.focus({preventScroll:true})}catch(x){}}
+document.getElementById('rwx').onclick=rwClose;
+rw.addEventListener('click',e=>{if(e.target===rw)rwClose()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&rw.classList.contains('on'))rwClose()});
+const adDone=k=>LIST[k].every((z,i)=>(prog[k][i]||0)>=z.c);
 
 /* ===== الحكم ===== */
 const W=[
@@ -608,7 +683,7 @@ const tph=document.getElementById('tph'),tgt=document.getElementById('tgt'),tc=d
 function drawT(){tph.innerHTML=PH.map((p,i)=>`<button aria-pressed="${i===T.p}" data-i="${i}">${p}</button>`).join('');tgt.innerHTML=TG.map(g=>`<button aria-pressed="${g===T.g}" data-g="${g}">${ar(g)}</button>`).join('');tc.textContent=ar(T.c);tn.textContent=PH[T.p];ti.innerHTML=`الهدف ${ar(T.g)} · أتممت <b>${ar(Math.floor(T.c/T.g))}</b> دورة · مجموع تسبيحك ${ar(T.all)}`;S.set('tasbih',T)}
 tph.onclick=e=>{const b=e.target.closest('[data-i]');if(b){T.p=+b.dataset.i;T.c=0;drawT()}};
 tgt.onclick=e=>{const b=e.target.closest('[data-g]');if(b){T.g=+b.dataset.g;drawT()}};
-document.getElementById('bead').onclick=()=>{T.c++;T.all++;try{navigator.vibrate&&navigator.vibrate(T.c%T.g===0?[40,60,40]:12)}catch(x){}drawT()};
+document.getElementById('bead').onclick=()=>{if(rw.classList.contains('on'))return;T.c++;T.all++;const hit=T.c%T.g===0;try{navigator.vibrate&&!hit&&navigator.vibrate(12)}catch(x){}drawT();if(hit){const r=T.c/T.g;setTimeout(()=>reward('tasbih',`${PH[T.p]} · ${ar(T.g)} مرة${r>1?' · الدورة '+ar(r):''}`),250)}};
 document.getElementById('treset').onclick=()=>{T.c=0;drawT()};
 drawT();
 
@@ -724,5 +799,6 @@ document.getElementById('greet').textContent=(night?'مساء الخير':'صب�
 try{document.getElementById('hijri').textContent=new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d)}catch(x){}
 }
 </script>
+
 </body>
 </html>
