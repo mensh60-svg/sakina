@@ -713,11 +713,16 @@ main.wrap{padding-top:34px;padding-bottom:48px}
 </style>
 <script src="hls.min.js"></script>
 <script>
+/* ===== ملتقط الأخطاء: يظهر رسالة واضحة بدل ما التطبيق يقف ===== */
+window.reportErr=function(e){try{var m=(e&&(e.message||e.reason&&e.reason.message))||String(e);if(/ResizeObserver|Script error/.test(m))return;console.error(e);var b=document.getElementById('errbar');if(!b){b=document.createElement('div');b.id='errbar';b.setAttribute('role','alert');b.style.cssText='position:fixed;z-index:99;inset-inline:10px;top:10px;padding:10px 14px;border-radius:14px;background:#b3261e;color:#fff;font:600 14px/1.6 Tajawal,sans-serif;box-shadow:0 8px 24px #0006;display:flex;gap:10px;align-items:center';b.innerHTML='<span style="flex:1"></span><button style="border:0;border-radius:10px;padding:6px 12px;font:700 14px Tajawal,sans-serif;background:#fff;color:#b3261e">تحديث</button>';b.querySelector('button').onclick=function(){location.reload()};(document.body||document.documentElement).appendChild(b)}b.firstChild.textContent='حصل خطأ في جزء من التطبيق، والباقي شغال. لو تكرر ابعت صورة الرسالة: '+m.slice(0,140);try{if(window.__track)window.__track('err-'+m.slice(0,60),'خطأ: '+m.slice(0,100),1)}catch(_){}}catch(_){}};
+window.addEventListener('error',function(e){reportErr(e.error||e)});
+</script>
+<script>
 {
 /* ===== الإحصائيات (GoatCounter): بدون كوكيز وبدون بيانات شخصية ===== */
 const GC='';/* النسخة التجريبية لا تُحسب في الإحصائيات */
 let gcLast='',gcRef=document.referrer;
-function track(p,t,ev){try{if(!GC||!/\.github\.io$/.test(location.hostname))return;if(!ev){if(p===gcLast)return;gcLast=p}
+window.__track=(...a)=>track(...a);function track(p,t,ev){try{if(!GC||!/\.github\.io$/.test(location.hostname))return;if(!ev){if(p===gcLast)return;gcLast=p}
  const q=new URLSearchParams({p,t:t||p,rnd:Math.random().toString(36).slice(2,9)});if(ev)q.set('e','true');
  if(gcRef){q.set('r',gcRef);gcRef=''}if(!ev)q.set('s',[screen.width,screen.height,devicePixelRatio||1].join(','));
  new Image().src=`https://${GC}.goatcounter.com/count?${q}`}catch(x){}}
@@ -1274,11 +1279,11 @@ function nowMin(){const n=new Date();return n.getHours()*60+n.getMinutes()}
 function hm(m){m=((m%1440)+1440)%1440;let h=Math.floor(m/60),mm=m%60;const pm=h>=12;h=h%12||12;return ar(h)+':'+ar(String(mm).padStart(2,'0'))+' '+(pm?'م':'ص')}
 function ptNext(){const n=new Date(),nm=n.getHours()*60+n.getMinutes()+n.getSeconds()/60,p=ptToday();for(const k of['fajr','sunrise','dhuhr','asr','maghrib','isha'])if(p[k]>nm)return{k,at:p[k],left:p[k]-nm};const t=new Date(n);t.setDate(t.getDate()+1);const q=ptToday(t);return{k:'fajr',at:q.fajr,left:q.fajr+1440-nm}}
 /* الصباح من الفجر حتى العصر، والمساء من العصر حتى فجر اليوم التالي */
-function period(){const p=ptToday(),n=nowMin();return n>=p.asr||n<p.fajr?'evening':'morning'}
-function isNight(){const p=ptToday(),n=nowMin();return n>=p.maghrib||n<p.fajr}
+function period(){try{const p=ptToday(),n=nowMin();if(!isFinite(p.asr)||!isFinite(p.fajr))throw 0;return n>=p.asr||n<p.fajr?'evening':'morning'}catch(e){const h=new Date().getHours();return h>=15||h<4?'evening':'morning'}}
+function isNight(){try{const p=ptToday(),n=nowMin();return n>=p.maghrib||n<p.fajr}catch(e){const h=new Date().getHours();return h>=18||h<5}}
 
 /* ---------- واجهة المواقيت ---------- */
-{
+try{
  const box=document.getElementById('ptbox');
  function drawPT(){if(!box)return;const p=ptToday(),nx=ptNext(),l=ptLoc();const left=Math.max(0,Math.round(nx.left*60)),h=Math.floor(left/3600),mi=Math.floor(left%3600/60),se=left%60;
   box.innerHTML=`<div class="pth"><div><div class="ptk">مواقيت الصلاة · ${l.n}</div><b>${PTN[nx.k]} بعد <span class="ptc">${ar(h)}:${ar(String(mi).padStart(2,'0'))}:${ar(String(se).padStart(2,'0'))}</span></b></div><button class="ghost" id="ptloc">${l.n==='القاهرة'?'استخدم موقعي':'القاهرة'}</button></div><div class="ptg">${Object.keys(PTN).map(k=>`<div class="${k===nx.k?'on':''}"><small>${PTN[k]}</small><b>${hm(p[k])}</b></div>`).join('')}</div><p class="ptn">محسوبة بطريقة الهيئة المصرية العامة للمساحة، وقد تختلف دقيقة أو اثنتين عن التقويم الرسمي.</p>`;
@@ -1287,17 +1292,17 @@ function isNight(){const p=ptToday(),n=nowMin();return n>=p.maghrib||n<p.fajr}
  box&&box.addEventListener('click',e=>{if(e.target.id!=='ptloc')return;const l=ptLoc();if(l.n!=='القاهرة'){S.set('ploc',null);drawPT();return}
   if(!navigator.geolocation){e.target.textContent='غير متاح';return}e.target.textContent='جارٍ التحديد…';
   navigator.geolocation.getCurrentPosition(pos=>{S.set('ploc',{n:'موقعك',lat:+pos.coords.latitude.toFixed(3),lng:+pos.coords.longitude.toFixed(3)});drawPT()},()=>{e.target.textContent='تعذّر التحديد';setTimeout(drawPT,1800)},{timeout:10000,maximumAge:864e5})});
-}
+}catch(e){reportErr(e)}
 
 /* ---------- الوضع الليلي التلقائي: يتبع المغرب والفجر ما لم يختر الشخص وضعًا بنفسه ---------- */
-{
+try{
  const autoTheme=()=>{if(S.get('theme',null))return;root.dataset.theme=isNight()?'dark':'light';try{thSync()}catch(x){}};
  autoTheme();setInterval(autoTheme,60000);
  document.getElementById('greet').textContent=(isNight()?'مساء الخير':'صباح الخير')+' · أذكار وحكم وقصص تطمئن بها القلوب';
-}
+}catch(e){reportErr(e)}
 
 /* ---------- التقويم الهجري والمناسبات ---------- */
-{
+try{
  const box=document.getElementById('hjbox');
  const hf=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric'});
  const hd=dt=>{const p=hf.formatToParts(dt);return{d:+p.find(x=>x.type==='day').value,m:+p.find(x=>x.type==='month').value}};
@@ -1311,7 +1316,7 @@ function isNight(){const p=ptToday(),n=nowMin();return n>=p.maghrib||n<p.fajr}
   const df=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long'});
   box.innerHTML=`<div class="ptk">التقويم الهجري</div><b class="hjt">${new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(t0)}</b><ul class="hjl">${L.map(x=>`<li><span>${x[1]}</span><small>${df.format(x[2])} · ${x[0]===0?'اليوم':x[0]===1?'بكرة':x[0]===2?'بعد يومين':'بعد '+ar(x[0])+(x[0]<=10?' أيام':' يوم')}</small></li>`).join('')}</ul><p class="ptn">التواريخ حسب تقويم أم القرى، وقد تختلف يومًا عن إعلان دار الإفتاء المصرية برؤية الهلال.</p>`}
  build();
-}
+}catch(e){reportErr(e)}
 
 /* ---------- إنجازاتي ---------- */
 function achAdd(k){const a=S.get('ach',{morning:0,evening:0,goals:0,last:{}}),t=dkey();if(k==='tasbih'){a.goals++}else if(a.last[k]!==t){a[k]++;a.last[k]=t}S.set('ach',a)}
@@ -1322,7 +1327,7 @@ function drawAch(){const box=document.getElementById('achbox');if(!box)return;co
 drawAch();
 
 /* ---------- تذكير يومي بالأذكار عبر التقويم ---------- */
-{
+try{
  const sh=document.getElementById('rmsh');
  const p=ptToday(),r5=m=>Math.ceil(m/5)*5,tt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
  document.getElementById('rmm').value=tt(r5(p.fajr+30));document.getElementById('rme').value=tt(r5(p.asr+30));
@@ -1339,10 +1344,10 @@ drawAch();
   const ttl=k==='m'?'أذكار الصباح · سكينة':'أذكار المساء · سكينة';
   const q=new URLSearchParams({action:'TEMPLATE',text:ttl,dates:s+'/'+e,recur:'RRULE:FREQ=DAILY',details:'افتح تطبيق سكينة: https://mensh60-svg.github.io/sakina/'});
   window.open('https://calendar.google.com/calendar/render?'+q,'_blank','noopener')});
-}
+}catch(e){reportErr(e)}
 
 /* ---------- تلاوات قرّاء مصر ---------- */
-{
+try{
  const RC=[['المنشاوي · مرتل','https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/'],['المنشاوي · مجود','https://cdn.mp3quran.net/audio/muhammad-minshawi/r2/'],['عبد الباسط · مرتل','https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/'],['عبد الباسط · مجود','https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r1/'],['الحصري · مرتل','https://cdn.mp3quran.net/audio/mahmoud-husary/r1/'],['الحصري · مجود','https://cdn.mp3quran.net/audio/mahmoud-husary/r2/'],['مصطفى إسماعيل · مجود','https://cdn.mp3quran.net/audio/mustafa-ismail/r2/'],['محمود علي البنا · مرتل','https://cdn.mp3quran.net/audio/mahmoud-banna/r1/'],['الطبلاوي · مرتل','https://cdn.mp3quran.net/audio/muhammad-tablawi/r1/']];
  const SN=SURAH_NAMES;
  const sh=document.getElementById('qrsh'),ra=document.createElement('audio');ra.preload='none';ra.setAttribute('playsinline','');document.body.appendChild(ra);
@@ -1367,10 +1372,10 @@ drawAch();
  /* تشغيل الإذاعة يوقف التلاوة */
  document.getElementById('rbtn').addEventListener('click',()=>{if(!ra.paused)ra.pause()},true);
  ui();
-}
+}catch(e){reportErr(e)}
 
 /* ---------- البحث في كل المحتوى ---------- */
-{
+try{
  const sh=document.getElementById('srsh'),inp=document.getElementById('sri'),out=document.getElementById('sro');
  const nz=s=>String(s).replace(/<[^>]*>/g,'').replace(/[ً-ٰٟۖ-ۭـ]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/\s+/g,' ').trim();
  let IDX=null;
@@ -1389,31 +1394,31 @@ drawAch();
  out.addEventListener('click',e=>{if(e.target.closest('.srr'))sh.classList.remove('on')});
  sh.addEventListener('click',e=>{if(e.target===sh)sh.classList.remove('on')});
  addEventListener('keydown',e=>{if(e.key==='Escape'){sh.classList.remove('on');document.getElementById('qrsh').classList.remove('on');document.getElementById('rmsh').classList.remove('on')}});
-}
+}catch(e){reportErr(e)}
 
 /* ---------- جولة أول مرة ---------- */
-{
+try{
  const ob=document.getElementById('onb');
  if(!S.get('onb',0)){const sl=[...ob.querySelectorAll('.obs')];let i=0;const dots=ob.querySelector('.obd');
   const go=n=>{i=n;sl.forEach((s,k)=>s.hidden=k!==i);dots.innerHTML=sl.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('');document.getElementById('obn').textContent=i===sl.length-1?'يلا نبدأ':'التالي'};
   const done=()=>{S.set('onb',1);ob.classList.remove('on')};
   document.getElementById('obn').onclick=()=>i<sl.length-1?go(i+1):done();document.getElementById('obk').onclick=done;
   go(0);ob.classList.add('on')}
-}
+}catch(e){reportErr(e)}
 
 /* ---------- البيتا: نسخة تجريبية ---------- */
 document.title='سكينة · نسخة تجريبية';
 
 
 /* ===== أداء: إيقاف الزخارف المتحركة وقت السكون ===== */
-{
+try{
  let last=Date.now(),hdOff=false;const R=document.documentElement;
  const upd=()=>R.classList.toggle('still',document.hidden||hdOff||Date.now()-last>20000);
  const act=()=>{last=Date.now();if(R.classList.contains('still'))upd()};
  ['pointerdown','keydown','touchstart','wheel'].forEach(e=>addEventListener(e,act,{passive:true}));addEventListener('scroll',act,{passive:true});
  document.addEventListener('visibilitychange',upd);setInterval(upd,3000);
  try{const hd=document.querySelector('header');new IntersectionObserver(es=>{hdOff=!es[0].isIntersecting;upd()}).observe(hd)}catch(x){}
-}
+}catch(e){reportErr(e)}
 }
 </script>
 
