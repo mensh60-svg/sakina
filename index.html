@@ -69,7 +69,7 @@ nav.tabs a[aria-current]{color:var(--tq);font-weight:800}
  <svg class="pat" aria-hidden="true"><defs><pattern id="st" width="72" height="72" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="1.4"><rect x="16" y="16" width="40" height="40"/><rect x="16" y="16" width="40" height="40" transform="rotate(45 36 36)"/><circle cx="36" cy="36" r="9"/><path d="M0 0L16 16M72 0L56 16M0 72L16 56M72 72L56 56"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#st)"/></svg>
  <div class="wrap">
   <div class="hd">
-   <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="lg" cx="50%" cy="41%" r="74%"><stop offset="0" stop-color="#225d8a"/><stop offset="1" stop-color="#0d263d"/></radialGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><g fill="#2fb7ad"><rect x="18.7" y="18.7" width="26.6" height="26.6"/><rect x="18.7" y="18.7" width="26.6" height="26.6" transform="rotate(45 32 32)"/></g><circle cx="32" cy="32" r="11" fill="#163f5f" stroke="#fff" stroke-width=".7"/><circle cx="31.4" cy="32" r="7.4" fill="#f6c08a"/><circle cx="34.4" cy="29.9" r="6.5" fill="#163f5f"/><path d="M35.2 26.6l.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z" fill="#f6c08a"/></svg>
+   <svg class="logo" viewBox="0 0 64 64" aria-hidden="true" overflow="visible"><defs><radialGradient id="lg" cx="50%" cy="41%" r="74%"><stop offset="0" stop-color="#225d8a"/><stop offset="1" stop-color="#0d263d"/></radialGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><circle class="lh" cx="32" cy="32" r="17" fill="none" stroke="#3cc7bd" stroke-width="1.2"/><g class="ls" fill="#2fb7ad"><rect x="18.7" y="18.7" width="26.6" height="26.6"/><rect x="18.7" y="18.7" width="26.6" height="26.6" transform="rotate(45 32 32)"/></g><circle cx="32" cy="32" r="11" fill="#163f5f" stroke="#fff" stroke-width=".7"/><g class="lc"><circle cx="31.4" cy="32" r="7.4" fill="#f6c08a"/><circle cx="34.4" cy="29.9" r="6.5" fill="#163f5f"/></g><path class="lt" d="M35.2 26.6l.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z" fill="#f6c08a"/><g fill="#fff"><circle class="lsp" cx="10" cy="12" r="1"/><circle class="lsp" cx="54" cy="16" r=".8"/><circle class="lsp" cx="52" cy="52" r="1"/><circle class="lsp" cx="12" cy="50" r=".7"/></g></svg>
    <div class="ttl"><h1>سَكينة</h1><p id="greet">أذكار وحكم وقصص تطمئن بها القلوب</p></div>
    <div class="tools"><button id="fsm" aria-label="تصغير الخط">أ-</button><button id="fsp" aria-label="تكبير الخط">أ+</button><button id="thm" aria-label="الوضع الليلي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button><a id="srcbtn" href="#sources" aria-label="المصادر"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></a></div>
   </div>
@@ -408,6 +408,24 @@ main.wrap{padding-top:34px;padding-bottom:48px}
 @keyframes rws{to{transform:rotate(360deg)}}
 @keyframes rwb{0%{opacity:1;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1)}}
 @media (prefers-reduced-motion:reduce){.rw article,.rwst svg,.rwsp i,.rw.on{animation:none!important}.rwsp{display:none}}
+</style>
+<style>
+.logo{border-radius:28%;animation:lgin 1s cubic-bezier(.2,1.5,.4,1) both,lgglow 4s ease-in-out 1s infinite}
+.logo .ls,.logo .lh,.logo .lc,.logo .lt,.logo .lsp{transform-box:view-box;transform-origin:32px 32px}
+.logo .ls{animation:lgspin 24s linear infinite}
+.logo .lh{opacity:0;animation:lgring 4s ease-out 1s infinite}
+.logo .lc{transform-origin:31.4px 32px;animation:lgsway 6s ease-in-out infinite}
+.logo .lt{transform-origin:35.2px 29.2px;animation:lgtw 3s ease-in-out infinite}
+.logo .lsp{opacity:0;animation:lgsp 3.2s ease-in-out infinite}
+.logo .lsp:nth-of-type(2){animation-delay:.8s}.logo .lsp:nth-of-type(3){animation-delay:1.6s}.logo .lsp:nth-of-type(4){animation-delay:2.4s}
+@keyframes lgin{from{transform:scale(.3) rotate(-90deg);opacity:0}}
+@keyframes lgglow{0%,100%{filter:drop-shadow(0 0 0 #3cc7bd00)}50%{filter:drop-shadow(0 0 7px #3cc7bdaa)}}
+@keyframes lgspin{to{transform:rotate(360deg)}}
+@keyframes lgring{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(1.55)}}
+@keyframes lgsway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes lgtw{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.6}}
+@keyframes lgsp{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.3)}}
+@media (prefers-reduced-motion:reduce){.logo,.logo *{animation:none!important}.logo .lh,.logo .lsp{opacity:0}}
 </style>
 <script src="hls.min.js"></script>
 <script>
