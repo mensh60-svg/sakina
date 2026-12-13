@@ -57,7 +57,7 @@ h1,h2,h3{line-height:1.15;margin:0}
 <div class="obs" hidden><div class="obi"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#c8862b"/><path d="M32 18v22M23 31l9 9 9-9M20 46h24" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>شارك الخير</h3><p>شارك أي دعاء أو حكمة صورة بـ٢٠ تصميم، ونزّل سكينة على شاشة موبايلك عشان يكون معاك دايمًا.</p></div>
 <div class="obd"></div><div class="obb"><button class="pbtn" id="obn">التالي</button><button class="sbtn" id="obk">تخطّي</button></div></article></div>
 <div class="inb" id="inb" role="region" aria-label="تثبيت التطبيق" hidden><img src="icon-192.png" alt=""><div class="tx"><b>نزّل تطبيق سكينة</b><small>على شاشتك الرئيسية، ويفتح حتى بدون إنترنت</small></div><button class="go" id="ingo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>تثبيت</button><button class="x" id="inx" aria-label="إغلاق">×</button></div>
-<div class="ins" id="ins" role="dialog" aria-modal="true" aria-labelledby="insh"><article><h3 id="insh">تثبيت سكينة</h3><p class="sub" id="insub"></p><ol id="insl"></ol><button id="insx">تمام</button></article></div>
+<div class="ins" id="ins" role="dialog" aria-modal="true" aria-labelledby="insh"><article><h3 id="insh">تثبيت سكينة</h3><p class="sub" id="insub"></p><div class="insv" id="insvw" hidden><video id="insv" muted playsinline loop preload="none" disablepictureinpicture aria-label="فيديو يشرح خطوات التثبيت"></video></div><ol id="insl"></ol><button id="insgo" hidden>ثبّت الآن</button><button id="insx">تمام</button></article></div>
 <div class="rw" id="rw" role="dialog" aria-modal="true" aria-labelledby="rwh"><article>
  <div class="rwsp" id="rwsp" aria-hidden="true"></div>
  <div class="rwst" aria-hidden="true"><svg viewBox="0 0 100 100"><g fill="none" stroke="#3cc7bd" stroke-width="3"><rect x="22" y="22" width="56" height="56" rx="6"/><rect x="22" y="22" width="56" height="56" rx="6" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="22" fill="#ffffff14" stroke="#f3c969" stroke-width="2"/></svg><b>✦</b></div>
@@ -569,6 +569,9 @@ main.wrap{padding-top:34px;padding-bottom:48px}
 .ins li small{display:block;color:var(--soft);font-size:13.5px;line-height:1.5}
 .ins li::before{content:counter(n,arabic-indic);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--tqs);color:var(--tq);font-weight:800}
 .ins li i{display:inline-grid;place-items:center;vertical-align:middle;width:28px;height:28px;border-radius:8px;background:var(--tqs);color:var(--tq);font-style:normal;margin:0 2px}
+.ins article{max-height:94vh;overflow:auto}
+.insv{width:min(200px,46vw);aspect-ratio:9/16;margin:4px auto 6px;border-radius:18px;overflow:hidden;background:#0b2134;box-shadow:0 10px 28px #0005,0 0 0 2px var(--tqs)}.insv video{width:100%;height:100%;object-fit:cover;display:block}
+#insgo{background:linear-gradient(180deg,#ffe3a6,#f3c969)!important;color:#173f5f!important;margin-bottom:8px}#insgo:not([hidden])+#insx{background:transparent;color:var(--soft);border:1px solid var(--line)}
 .ins button{width:100%;min-height:48px;border:0;border-radius:14px;background:var(--lap);color:#fff;font:800 17px Tajawal,sans-serif;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.inb,.inb *,.inb .go::after{animation:none!important;transition:none!important}}
 </style>
@@ -854,18 +857,21 @@ const MIC={"hamm": "<path d=\"M7 18h10a4 4 0 0 0 .5-8 5.5 5.5 0 0 0-10.6 1.5A3.3
  const SH='<i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4M5 11v9h14v-9"/></svg></i>',PL='<i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></i>',DOT='<i>⋮</i>';
  const show=()=>{if(standalone()||S.get('instOff',0)>Date.now())return;if(document.querySelector('#onb.on')){setTimeout(show,5000);return}inb.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>inb.classList.add('on')))};
  const hide=(days)=>{inb.classList.remove('on');setTimeout(()=>inb.hidden=true,500);if(days)S.set('instOff',Date.now()+days*864e5)};
- const guide=()=>{let sub,st;
-  if(inApp){sub='التثبيت لا يعمل من داخل هذا التطبيق، افتح الرابط في المتصفح أولًا';st=[`اضغط ${DOT} أو زر المشاركة أعلى الشاشة`,ios?'اختر «فتح في Safari»':'اختر «فتح في Chrome» أو «الفتح في المتصفح»','ثم اضغط زر «تثبيت» من جديد']}
+ const guide=(native)=>{let sub,st;
+  if(native){sub='خطوتان فقط على أندرويد';st=['اضغط «ثبّت الآن» بالأسفل','ثم اضغط «تثبيت» في رسالة التأكيد','وستجد سكينة بين تطبيقاتك، ويعمل حتى بدون إنترنت']}
+  else if(inApp){sub='التثبيت لا يعمل من داخل هذا التطبيق، افتح الرابط في المتصفح أولًا';st=[`اضغط ${DOT} أو زر المشاركة أعلى الشاشة`,ios?'اختر «فتح في Safari»':'اختر «فتح في Chrome» أو «الفتح في المتصفح»','ثم اضغط زر «تثبيت» من جديد']}
   else if(ios&&iosOther){sub='على الآيفون يتم التثبيت من متصفح Safari';st=['انسخ الرابط وافتحه في Safari',`اضغط زر المشاركة ${SH} أسفل الشاشة`,`اختر «إضافة إلى الشاشة الرئيسية» ${PL}`]}
   else if(ios){sub='من متصفح Safari على الآيفون والآيباد';st=[`اضغط النقاط الثلاث ⋯ بجوار شريط العنوان، ثم «مشاركة» ${SH}<br><small>في الإصدارات الأقدم: اضغط زر المشاركة ${SH} مباشرة</small>`,`مرّر للأسفل واختر «إضافة إلى الشاشة الرئيسية» ${PL}`,'اترك «فتح كتطبيق ويب» مفعّلًا، واضغط «إضافة»']}
   else if(android){sub='من متصفح Chrome أو Samsung Internet';st=[`اضغط قائمة المتصفح ${DOT} أعلى الشاشة`,'اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»','اضغط «تثبيت» وستجد سكينة بين تطبيقاتك']}
   else{sub='على الكمبيوتر من Chrome أو Edge';st=['اضغط أيقونة التثبيت في آخر شريط العنوان، أو قائمة المتصفح ⋮','اختر «تثبيت سكينة»','سيفتح كتطبيق مستقل في نافذته الخاصة']}
-  document.getElementById('insub').textContent=sub;document.getElementById('insl').innerHTML=st.map(x=>`<li><span>${x}</span></li>`).join('');ins.classList.add('on');document.getElementById('insx').focus({preventScroll:true})};
+  document.getElementById('insub').textContent=sub;document.getElementById('insl').innerHTML=st.map(x=>`<li><span>${x}</span></li>`).join('');const plat=ios?'ios':android?'android':'',vw=document.getElementById('insvw'),v=document.getElementById('insv');vw.hidden=!plat;if(plat){if(!v.dataset.p){v.poster='../howto-'+plat+'.jpg';v.src='../howto-'+plat+'.mp4';v.dataset.p=1}try{v.currentTime=0}catch(x){}const pp=v.play();if(pp)pp.catch(()=>{})}
+  document.getElementById('insgo').hidden=!native;ins.classList.add('on');document.getElementById((native?'insgo':'insx')).focus({preventScroll:true});track('install-guide','فتح شرح التثبيت',1)};
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();evt=e;show()});
  addEventListener('appinstalled',()=>{evt=null;hide(3650);track('app-installed','تثبيت التطبيق',1)});
- document.getElementById('ingo').onclick=async()=>{track('install-click','ضغط زر التثبيت',1);if(evt){const e=evt;evt=null;try{await e.prompt();const r=await e.userChoice;if(r&&r.outcome==='accepted')hide(3650)}catch(x){guide()}}else guide()};
+ document.getElementById('ingo').onclick=()=>{track('install-click','ضغط زر التثبيت',1);guide(!!evt)};
+ document.getElementById('insgo').onclick=async()=>{if(!evt){cl();return}const e=evt;evt=null;cl();try{await e.prompt();const r=await e.userChoice;if(r&&r.outcome==='accepted')hide(3650)}catch(x){guide()}};
  document.getElementById('inx').onclick=()=>hide(3);
- const cl=()=>ins.classList.remove('on');document.getElementById('insx').onclick=cl;ins.addEventListener('click',e=>{if(e.target===ins)cl()});
+ const cl=()=>{ins.classList.remove('on');try{document.getElementById('insv').pause()}catch(x){}};document.getElementById('insx').onclick=cl;ins.addEventListener('click',e=>{if(e.target===ins)cl()});
  addEventListener('keydown',e=>{if(e.key==='Escape')cl()});
  setTimeout(()=>{if(!evt)show()},1600);
  if(standalone())track('open-app','فتح من التطبيق المثبّت',1);
