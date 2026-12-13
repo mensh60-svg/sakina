@@ -664,14 +664,14 @@ const MIC={"hamm": "<path d=\"M7 18h10a4 4 0 0 0 .5-8 5.5 5.5 0 0 0-10.6 1.5A3.3
    b.style.transform=`translateZ(0) rotateY(${Math.max(-50,Math.min(50,d*-18))}deg) scale(${Math.max(.62,1-a*.16)})`;b.style.opacity=Math.max(.35,1-a*.2);if(a<bd){bd=a;best=b}}
   return best}
  function center(){const b=paint();return b}
- mg.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(paint);clearTimeout(settle);settle=setTimeout(()=>{const b=center();if(b&&b.dataset.m!==cur)pick(b,true)},170)},{passive:true});
+ mg.addEventListener('scroll',()=>{paint();clearTimeout(settle);settle=setTimeout(()=>{const b=center();if(b&&b.dataset.m!==cur)pick(b,true)},170)},{passive:true});
  function pick(b,user){cur=b.dataset.m;btns.forEach(x=>x.setAttribute('aria-selected',x===b));mw.style.setProperty('--mc',MD.m[cur].c);document.getElementById('rnm').textContent=MD.m[cur].n;pool=shuf(MD.m[cur].items.map((_,i)=>i));pos=0;if(user&&ready)track('mood-'+cur,'حالتي: '+MD.m[cur].n,1);show(false)}
  const goTo=(b,sm)=>b.scrollIntoView({inline:'center',block:'nearest',behavior:sm&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'});
  const step=n=>{const i=btns.findIndex(x=>x.dataset.m===cur);const b=btns[Math.max(0,Math.min(btns.length-1,i+n))];goTo(b,1)};
  document.getElementById('rnx').onclick=()=>step(1);document.getElementById('rpv').onclick=()=>step(-1);
  mg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){step(1);e.preventDefault()}if(e.key==='ArrowRight'){step(-1);e.preventDefault()}});
  if(location.hash==='#mood')setTimeout(()=>window.__moodInit(),0);
- window.__moodInit=()=>{if(ready){paint();return}const b=btns[0];requestAnimationFrame(()=>{goTo(b,0);paint();pick(b,false);ready=true})};
+ window.__moodInit=()=>{if(ready){paint();return}const b=btns[0];ready=true;setTimeout(()=>{goTo(b,0);paint();pick(b,false)},30)};
  const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  function batch(){/* أربعة نصوص فيها آية ودعاء على الأقل */let out=[];const take=()=>{const x=pool[pos%pool.length];pos++;return x};for(let g=0;g<pool.length&&out.length<4;g++){const x=take();if(!out.includes(x))out.push(x)}
   const items=MD.m[cur].items;if(!out.some(i=>items[i][0]==='آية')){const v=items.findIndex(x=>x[0]==='آية');if(v>=0)out[out.length-1]=v}
