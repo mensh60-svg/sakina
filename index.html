@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: https://*.webvideocore.net; connect-src 'self' https://*.webvideocore.net; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>سكينة: أذكار وحكم وقصص الأنبياء</title>
 <meta name="claude:search" content="تطبيق أذكار إسلامي باللغة العربية يعمل على الكمبيوتر والهاتف، فيه أذكار الصباح والمساء مع عدّاد يُضغط عليه، وحكمة لكل يوم من القرآن والسنة، وقصص الأنبياء مختصرة مع العبرة، وسبحة إلكترونية، وقسم بالمصادر الإسلامية المصرية الرسمية، ومعلومة جديدة كل يوم منها، ورابط للبث المباشر لإذاعة القرآن الكريم من القاهرة. تصميم هادئ بألوان الفيروز واللازورد ونقش نجمة إسلامية، مع وضع ليلي. يشبه تطبيقات حصن المسلم والسبحة.">
@@ -643,7 +645,7 @@ const rbtn=document.getElementById('rbtn'),rico=document.getElementById('rico'),
 /* عنصر صوت ثابت داخل الصفحة: يسمح باستمرار البث في الخلفية ومع قفل الشاشة */
 const UA=navigator.userAgent,isApple=/iP(hone|ad|od)/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||(/Safari\//.test(UA)&&!/Chrome|Chromium|CriOS|Android|Edg/.test(UA));
 const el=document.createElement('audio');el.setAttribute('playsinline','');el.setAttribute('webkit-playsinline','');el.preload='none';el.hidden=true;document.body.appendChild(el);
-let au=null,hls=null,vol=1,sess=0,waitG=null,wantOn=false,retry=0,lastT=0,lastMove=0;
+let au=null,hls=null,vol=1,sess=0,waitG=null,wantOn=false,retry=0,lastT=0,lastMove=0,sysPaused=false;
 const IC={play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.2" height="14" rx="1.3"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.3"/></svg>',load:'<span class="spin"></span>'};
 const ui=st=>{const on=st==='on'||st==='load';rbtn.setAttribute('aria-pressed',on);rbtn.dataset.st=st;rico.innerHTML=st==='load'?IC.load:st==='on'?IC.pause:IC.play;rlbl.textContent=st==='load'?'جارٍ الاتصال…':st==='on'?'يُبث الآن':st==='tap'?'المس الشاشة للبدء':st==='paused'?'متوقف مؤقتًا':'اضغط للاستماع'};
 ui('off');
@@ -657,7 +659,7 @@ function reconnect(){if(!wantOn)return;if(retry>=8){stop();rfall.hidden=false;re
 /* ينتظر أول لمسة من المستخدم إذا منع المتصفح التشغيل التلقائي */
 function waitGesture(){stop();ui('tap');waitG=e=>{if(e.target.closest&&e.target.closest('#rbtn'))return;clearWait();start()};addEventListener('pointerdown',waitG,true);addEventListener('keydown',waitG,true)}
 async function start(auto,isRetry){
- clearWait();if(!isRetry)retry=0;teardown();const my=++sess;wantOn=true;rfall.hidden=true;ui('load');
+ clearWait();if(!isRetry)retry=0;sysPaused=false;teardown();const my=++sess;wantOn=true;rfall.hidden=true;ui('load');
  au=el;el.volume=vol;
  if(isApple&&el.canPlayType('application/vnd.apple.mpegurl')){el.src=STREAM}
  else if(window.Hls&&Hls.isSupported()){
@@ -670,15 +672,15 @@ async function start(auto,isRetry){
  el.onerror=()=>{if(my===sess&&!hls)reconnect()};
  el.onplaying=()=>{if(my!==sess)return;retry=0;ui('on');ms('playing');lastMove=Date.now();if(hls&&hls.liveSyncPosition&&el.currentTime<hls.liveSyncPosition-12)el.currentTime=hls.liveSyncPosition};
  /* توقف من النظام (مكالمة مثلًا): يبقى جاهزًا للاستئناف من اللحظة الحالية */
- el.onpause=()=>{if(my!==sess||!wantOn)return;ui('paused');ms('paused')};
+ el.onpause=()=>{if(my!==sess||!wantOn)return;sysPaused=true;ui('paused');ms('paused')};
  try{await el.play()}catch(x){if(my!==sess)return;if(x&&x.name==='NotAllowedError'){stop()}else reconnect()}
 }
 rbtn.onclick=()=>{if(waitG){stop();return}if(wantOn&&au&&el.paused){start();return}if(wantOn){stop();return}start()};
 /* مراقبة البث: إذا تجمّد الصوت ٢٠ ثانية يعيد الاتصال */
 setInterval(()=>{if(!wantOn||!au||el.paused)return;const t=el.currentTime;if(t!==lastT){lastT=t;lastMove=Date.now();return}if(Date.now()-lastMove>20000){lastMove=Date.now();reconnect()}},5000);
-addEventListener('online',()=>{if(wantOn&&(!au||el.paused))start(true)});
+addEventListener('online',()=>{if(wantOn&&!sysPaused&&(!au||el.paused))start(true)});
 /* عند الرجوع للتطبيق: الاستئناف والقفز للحظة الحالية من البث */
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!wantOn)return;if(au&&el.paused){start(true);return}if(hls&&hls.liveSyncPosition&&el.currentTime<hls.liveSyncPosition-15)el.currentTime=hls.liveSyncPosition});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!wantOn)return;if(au&&el.paused)return;if(hls&&hls.liveSyncPosition&&el.currentTime<hls.liveSyncPosition-15)el.currentTime=hls.liveSyncPosition});
 /* الإذاعة لا تعمل إلا بزر التشغيل */
 /* أزرار التحكم في شاشة القفل وشريط الإشعارات */
 if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'إذاعة القرآن الكريم من القاهرة',artist:'بث مباشر · سكينة',artwork:[{src:'icon-192.png',sizes:'192x192',type:'image/png'},{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});const H=(a,f)=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(x){}};H('play',()=>{if(!wantOn||el.paused)start()});H('pause',()=>stop());H('stop',()=>stop());H('seekbackward',null);H('seekforward',null);H('previoustrack',null);H('nexttrack',null)}
@@ -690,7 +692,7 @@ let lastPeriod=period(),lastDay=new Date().toDateString(),pendingReload=false;
 setInterval(()=>{
  const p=period(),day=new Date().toDateString();
  /* يوم جديد: تصفير الأذكار وتحميل حكمة ومعلومة اليوم الجديد */
- if(day!==lastDay){lastDay=day;if(radioOn())pendingReload=true;else location.reload();return}
+ if(day!==lastDay){lastDay=day;if(radioOn()){const n=new Date();prog={day:`${n.getFullYear()}-${n.getMonth()+1}-${n.getDate()}`,morning:{},evening:{}};S.set('prog',prog);['morning','evening'].forEach(k=>{try{drawAdhkar(k)}catch(x){}});pendingReload=true}else location.reload();return}
  /* التبديل تلقائيًا بين أذكار الصباح والمساء */
  if(p!==lastPeriod){lastPeriod=p;const h=location.hash.slice(1);if(!h||h==='morning'||h==='evening'){history.replaceState(null,'',location.pathname+location.search+'#'+p);route()}}
  if(pendingReload&&!radioOn())location.reload();
