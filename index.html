@@ -65,9 +65,7 @@ nav.tabs a[aria-current]{color:var(--tq);font-weight:800}
   </div>
   <div class="hero"><blockquote>﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ۝٢٨ ﴾</blockquote><cite>سورة الرعد، الآية ٢٨ · <span id="hijri"></span></cite>
    <div class="player"><button class="radio" id="rbtn" aria-pressed="false"><span class="dot"></span><span class="ico" id="rico">▶</span><span><b>بث مباشر</b> <span id="rlbl">إذاعة القرآن الكريم من القاهرة</span></span></button>
-   <label class="rauto"><input type="checkbox" id="rauto"><span class="lg">تشغيل تلقائي عند الفتح</span><span class="sm">تلقائي</span></label>
-   <input type="range" id="rvol" min="0" max="1" step="0.05" value="1" aria-label="مستوى الصوت">
-   <a class="rfall" id="rfall" href="https://misrquran.gov.eg" target="_blank" rel="noopener" hidden>تعذّر التشغيل، افتح موقع الإذاعة</a></div></div>
+      <a class="rfall" id="rfall" href="https://misrquran.gov.eg" target="_blank" rel="noopener" hidden>تعذّر التشغيل، افتح موقع الإذاعة</a></div></div>
  </div>
 </header>
 <nav class="tabs" id="tabs">
@@ -274,7 +272,7 @@ main.wrap{padding-top:34px;padding-bottom:48px}
 @media(max-width:600px){
  .player{flex-direction:column;align-items:stretch;gap:6px}
  .radio{width:100%;font-size:14px}
- .radio>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ .radio{min-height:52px;padding-block:6px;line-height:1.45}.radio>span:last-child{min-width:0}
  #rvol{display:none}
  .top h2{font-size:28px}
 }
@@ -295,7 +293,7 @@ main.wrap{padding-top:34px;padding-bottom:48px}
  .hd{flex-wrap:nowrap;gap:10px;padding:14px 0 8px}
  .logo{width:42px;height:42px}
  .hd h1{font-size:28px;line-height:1.2}
- #greet{font-size:12.5px;margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #greet{font-size:12.5px;margin-top:2px;line-height:1.45}
  .tools{gap:6px}
  .tools button,.tools a,#srcbtn{width:42px;height:42px;border-radius:11px}
  #fsm{display:none}
@@ -550,7 +548,7 @@ function stop(){sess++;wantOn=false;clearWait();teardown();ui('off');ms('none')}
 /* عند انقطاع الإنترنت أو تعثّر البث: إعادة الاتصال تلقائيًا */
 function reconnect(){if(!wantOn)return;if(retry>=8){stop();rfall.hidden=false;return}const d=[2,3,5,8,15,30,30,60][retry++]*1000;ui('load');const my=++sess;teardown();setTimeout(()=>{if(wantOn&&my===sess)start(true,true)},d)}
 /* ينتظر أول لمسة من المستخدم إذا منع المتصفح التشغيل التلقائي */
-function waitGesture(){stop();ui('tap');waitG=e=>{if(e.target.closest&&e.target.closest('#rbtn,.rauto'))return;clearWait();start()};addEventListener('pointerdown',waitG,true);addEventListener('keydown',waitG,true)}
+function waitGesture(){stop();ui('tap');waitG=e=>{if(e.target.closest&&e.target.closest('#rbtn'))return;clearWait();start()};addEventListener('pointerdown',waitG,true);addEventListener('keydown',waitG,true)}
 async function start(auto,isRetry){
  clearWait();if(!isRetry)retry=0;teardown();const my=++sess;wantOn=true;rfall.hidden=true;ui('load');
  au=el;el.volume=vol;
@@ -574,11 +572,8 @@ setInterval(()=>{if(!wantOn||!au||el.paused)return;const t=el.currentTime;if(t!=
 addEventListener('online',()=>{if(wantOn&&(!au||el.paused))start(true)});
 /* عند الرجوع للتطبيق: الاستئناف والقفز للحظة الحالية من البث */
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!wantOn)return;if(au&&el.paused){start(true);return}if(hls&&hls.liveSyncPosition&&el.currentTime<hls.liveSyncPosition-15)el.currentTime=hls.liveSyncPosition});
-const rauto=document.getElementById('rauto');
-rauto.checked=S.get('autoRadio',true);
-rauto.onchange=()=>{S.set('autoRadio',rauto.checked);if(rauto.checked&&!wantOn&&!waitG)start()};
-if(rauto.checked)start(true);
-document.getElementById('rvol').oninput=e=>{vol=+e.target.value;el.volume=vol};
+/* التشغيل التلقائي عند فتح التطبيق */
+start(true);
 /* أزرار التحكم في شاشة القفل وشريط الإشعارات */
 if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'إذاعة القرآن الكريم من القاهرة',artist:'بث مباشر · سكينة',artwork:[{src:'icon-192.png',sizes:'192x192',type:'image/png'},{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});const H=(a,f)=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(x){}};H('play',()=>{if(!wantOn||el.paused)start()});H('pause',()=>stop());H('stop',()=>stop());H('seekbackward',null);H('seekforward',null);H('previoustrack',null);H('nexttrack',null)}
 
