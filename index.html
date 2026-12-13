@@ -482,6 +482,15 @@ main.wrap{padding-top:34px;padding-bottom:48px}
 .ins button{width:100%;min-height:48px;border:0;border-radius:14px;background:var(--lap);color:#fff;font:800 17px Tajawal,sans-serif;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.inb,.inb *,.inb .go::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+*{-webkit-tap-highlight-color:transparent}
+.bead,.tools button,nav.tabs a{-webkit-touch-callout:none}
+.bead{outline:none!important;position:relative;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.bead:focus-visible{box-shadow:0 14px 40px #1d9a9355,inset 0 -10px 30px #0004,0 0 0 4px var(--bg),0 0 0 7px var(--tq)}
+.bead::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:0 0 0 0 #3cc7bd88;opacity:0}
+.bead.hit::after{animation:bdr .5s ease-out}
+@keyframes bdr{0%{opacity:1;box-shadow:0 0 0 0 #3cc7bd99}100%{opacity:0;box-shadow:0 0 0 22px #3cc7bd00}}
+</style>
 <script src="hls.min.js"></script>
 <script>
 {
@@ -784,7 +793,7 @@ const tph=document.getElementById('tph'),tgt=document.getElementById('tgt'),tc=d
 function drawT(){tph.innerHTML=PH.map((p,i)=>`<button aria-pressed="${i===T.p}" data-i="${i}">${p}</button>`).join('');tgt.innerHTML=TG.map(g=>`<button aria-pressed="${g===T.g}" data-g="${g}">${ar(g)}</button>`).join('');tc.textContent=ar(T.c);tn.textContent=PH[T.p];ti.innerHTML=`الهدف ${ar(T.g)} · أتممت <b>${ar(Math.floor(T.c/T.g))}</b> دورة · مجموع تسبيحك ${ar(T.all)}`;S.set('tasbih',T)}
 tph.onclick=e=>{const b=e.target.closest('[data-i]');if(b){T.p=+b.dataset.i;T.c=0;drawT()}};
 tgt.onclick=e=>{const b=e.target.closest('[data-g]');if(b){T.g=+b.dataset.g;drawT()}};
-document.getElementById('bead').onclick=()=>{if(rw.classList.contains('on'))return;T.c++;T.all++;const hit=T.c%T.g===0;try{navigator.vibrate&&!hit&&navigator.vibrate(12)}catch(x){}drawT();if(hit){const r=T.c/T.g;setTimeout(()=>reward('tasbih',`${PH[T.p]} · ${ar(T.g)} مرة${r>1?' · الدورة '+ar(r):''}`),250)}};
+document.getElementById('bead').onclick=e=>{if(rw.classList.contains('on'))return;const bd=e.currentTarget;bd.classList.remove('hit');void bd.offsetWidth;bd.classList.add('hit');T.c++;T.all++;const hit=T.c%T.g===0;try{navigator.vibrate&&!hit&&navigator.vibrate(12)}catch(x){}drawT();if(hit){const r=T.c/T.g;setTimeout(()=>reward('tasbih',`${PH[T.p]} · ${ar(T.g)} مرة${r>1?' · الدورة '+ar(r):''}`),250)}};
 document.getElementById('treset').onclick=()=>{T.c=0;drawT()};
 drawT();
 
