@@ -343,7 +343,8 @@ section.v{display:none}section.v.on{display:block}
   <p class="qsrc">المصدر: برنامج «مصحف المدينة النبوية للنشر الحاسوبي» (الإصدار ٣٫١٦) الصادر عن مجمع الملك فهد لطباعة المصحف الشريف — النص وترتيب الصفحات والسطور من قاعدة بياناته الرسمية، وبخطه العثماني الرسمي. <a href="#sources">المصادر</a></p>
 </section>
 <div class="mus" id="mus" hidden role="dialog" aria-modal="true" aria-label="المصحف">
- <div class="mtop"><button id="mx" aria-label="إغلاق المصحف"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="mt"><b id="msur"></b><small id="mjz"></small></div><button id="mls" aria-label="استمع للسورة"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg></button></div>
+ <div class="mtop"><button id="mx" aria-label="إغلاق المصحف"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="mt"><b id="msur"></b><small id="mjz"></small></div><button id="mzb" aria-label="حجم الخط وطريقة العرض" aria-expanded="false"><span style="font:800 19px Tajawal,sans-serif;line-height:1">أ<small style="font-size:12px">أ</small></span></button><button id="mls" aria-label="استمع للسورة"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg></button></div>
+ <div class="mzp" id="mzp" hidden><div class="mzr"><button id="mzm" aria-label="تصغير الخط">أ−</button><b id="mzv"></b><button id="mzl" aria-label="تكبير الخط">أ+</button></div><label class="mzt"><input type="checkbox" id="mzx"><span>سطور المصحف المطبوع كما هي <small>(خط أصغر يناسب عرض الشاشة)</small></span></label></div>
  <div class="mpg" id="mpg"><article class="mpage" id="mpage"></article></div>
  <div class="mact" id="mact" hidden><b id="maref"></b><button data-a="copy">نسخ</button><button data-a="share">صورة</button><button data-a="tafsir">التفسير</button><button data-a="x" aria-label="إغلاق">✕</button></div>
  <div class="mbot"><button id="mprev" aria-label="الصفحة السابقة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>السابقة</button><span id="mno"></span><button id="mnext" aria-label="الصفحة التالية">التالية<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>
@@ -401,7 +402,18 @@ section.v{display:none}section.v.on{display:block}
 .mact[hidden]{display:none}
 .mact b{flex:1;padding:0 6px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mact button{flex:none;min-height:40px;padding:0 11px;border-radius:10px;border:0;background:#ffffff24;color:#fff;font:700 14px Tajawal,sans-serif;cursor:pointer}
-.mpage{max-width:560px}
+.mpage{max-width:620px}
+.qfl{font:400 var(--mfz,24px)/2.15 KFH,var(--q);text-align:justify;text-align-last:center;margin:0 0 4px;word-spacing:2px}
+.qfl .mqw,.qfl .mqn{display:inline;vertical-align:baseline}
+.mflow .msh{height:auto;min-height:calc(var(--mfz,24px)*1.7);font-size:calc(var(--mfz,24px)*.9);margin:10px 0 6px}
+.mflow .qmb{font:400 calc(var(--mfz,24px)*1.1)/2.1 KFH,var(--q)!important;text-align:center;text-align-last:center;height:auto;white-space:normal;margin:0}
+.mzp{position:absolute;top:calc(62px + env(safe-area-inset-top));left:10px;right:10px;z-index:3;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 14px 34px #0005;display:grid;gap:10px;max-width:420px;margin:0 auto}
+.mzp[hidden]{display:none}
+.mzr{display:flex;align-items:center;gap:10px}.mzr b{flex:1;text-align:center;font-size:15px;color:var(--soft)}
+.mzr button{width:64px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:800 18px Tajawal,sans-serif;cursor:pointer}
+.mzr button:disabled{opacity:.35}
+.mzt{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.5;cursor:pointer}.mzt input{width:20px;height:20px;margin-top:2px;accent-color:var(--tq);flex:none}.mzt small{color:var(--soft)}
+.mus{position:fixed}
 </style>
 <section class="v" id="v-sources">
   <div class="top"><div><h2>المصادر الإسلامية المصرية</h2><p>الجهات الرسمية التي يُرجع إليها في الفتوى والقرآن والعلم الشرعي في مصر</p></div></div>
@@ -1560,24 +1572,34 @@ try{
  $('ql').onclick=e=>{const b=e.target.closest('.qsi');if(b)openAt(+b.dataset.g,+b.dataset.p||0)};
  $('qcont').onclick=()=>{const p=lastP();if(p)openAt(0,p)};
  const mus=$('mus'),pg=$('mpage'),sc=$('mpg');
- function fit(){const ls=[...pg.querySelectorAll('.qml')];if(!ls.length)return;const W=pg.clientWidth-parseFloat(getComputedStyle(pg).paddingLeft)-parseFloat(getComputedStyle(pg).paddingRight);
+ function fit(){if(pg.classList.contains('mflow'))return;const ls=[...pg.querySelectorAll('.qml')];if(!ls.length)return;const W=pg.clientWidth-parseFloat(getComputedStyle(pg).paddingLeft)-parseFloat(getComputedStyle(pg).paddingRight);
   pg.style.setProperty('--mfs','20px');pg.classList.add('meas');const nat=ls.map(x=>x.getBoundingClientRect().width);pg.classList.remove('meas');
   const mx=Math.max(...nat.filter((w,i)=>!ls[i].classList.contains('qmb')),1);const ref=cur<=2?mx:Math.max(380,mx*.84);const fs=Math.max(12,Math.min(40,20*W/ref*.985));pg.style.setProperty('--mfs',fs.toFixed(2)+'px');
   ls.forEach((x,i)=>{const w=nat[i]*fs/20;x.style.fontSize=w>W*.995?(fs*W*.99/w).toFixed(2)+'px':'';x.classList.toggle('qmc',cur<=2||x.classList.contains('qmb')||nat[i]/mx<.6)})}
  function draw(p,dir){p=Math.max(1,Math.min(604,p|0));cur=p;S.set('mlast',p);hideAct();
   let g=PF[p-1],h='';const names=[];
+  const flow=!S.get('mlines',false);let para='';const flush=()=>{if(para){h+=`<p class="qfl">${para.trim()}</p>`;para=''}};
   for(const l of Q.pg[p-1]){
-   if(!l){h+='<div class="qml qme"></div>';continue}
+   if(!l){if(!flow)h+='<div class="qml qme"></div>';continue}
+   if(flow&&(l.startsWith('#h')||l==='#b'))flush();
    if(l.startsWith('#h')){const s=SUR[+l.slice(2)-1];names.includes(s.name)||names.push(s.name);h+=`<div class="msh"><span>سورة ${E(s.name)}</span></div>`;continue}
    if(l==='#b'){h+=`<div class="qml qmb">${E(Q.bas)}</div>`;continue}
    const toks=l.split(' ');let o='';
-   for(const w of toks){if(w==='|'){const s=sOf(g);o+=`<span class="mqn" data-g="${g}">${AN(g-s.st+1)}</span> `;g++;continue}
+   for(const w of toks){if(w==='|'){const s=sOf(g);if(flow){if(o)o=o.replace(/ $/,'\u00a0');else para=para.replace(/ $/,'\u00a0')}o+=`<span class="mqn" data-g="${g}">${AN(g-s.st+1)}</span> `;g++;continue}
     const s=sOf(g);names.includes(s.name)||names.push(s.name);o+=`<span class="mqw" data-g="${g}">${E(w)}</span> `}
-   h+=`<div class="qml">${o.trim()}</div>`}
-  h+=`<div class="mpn">${AN(p)}</div>`;pg.innerHTML=h;pg.classList.toggle('m12',p<=2);
+   if(flow)para+=o;else h+=`<div class="qml">${o.trim()}</div>`}
+  if(flow)flush();
+  h+=`<div class="mpn">${AN(p)}</div>`;pg.innerHTML=h;pg.classList.toggle('m12',p<=2);pg.classList.toggle('mflow',flow);pg.style.setProperty('--mfz',mfz()+'px');
   $('msur').textContent='سورة '+names.join(' · ');const hz=hzOf(p);$('mjz').textContent=`الجزء ${AN(Q.pj[p-1])}`+(hz?' · '+hzTxt(hz):'');
   $('mno').textContent=`صفحة ${AN(p)} من ${AN(604)}`;$('mprev').disabled=p<=1;$('mnext').disabled=p>=604;
   fit();pg.classList.remove('in','inr');if(dir){void pg.offsetWidth;pg.classList.add(dir>0?'in':'inr')}sc.scrollTop=0}
+ const mfz=()=>{const v=S.get('mfz',0);if(v>=16&&v<=44)return v;return innerWidth<380?24:innerWidth<700?26:30};
+ const zUI=()=>{const v=mfz(),ln=!!S.get('mlines',false);$('mzv').textContent=ln?'الحجم يتحدد بعرض الشاشة':'حجم الخط '+AN(v);$('mzm').disabled=ln||v<=16;$('mzl').disabled=ln||v>=44;$('mzx').checked=ln};
+ const zSet=d=>{S.set('mfz',Math.max(16,Math.min(44,mfz()+d)));pg.style.setProperty('--mfz',mfz()+'px');zUI()};
+ $('mzb').onclick=e=>{e.stopPropagation();const z=$('mzp');z.hidden=!z.hidden;$('mzb').setAttribute('aria-expanded',String(!z.hidden));zUI()};
+ $('mzm').onclick=()=>zSet(-2);$('mzl').onclick=()=>zSet(2);
+ $('mzx').onchange=()=>{S.set('mlines',$('mzx').checked);zUI();const y=sc.scrollTop;draw(cur,0)};
+ sc.addEventListener('pointerdown',()=>{if(!$('mzp').hidden){$('mzp').hidden=true;$('mzb').setAttribute('aria-expanded','false')}});
  let rz=0;addEventListener('resize',()=>{if(!mus.hidden){clearTimeout(rz);rz=setTimeout(fit,120)}});
  const mark=(g,c,on)=>pg.querySelectorAll(`[data-g="${g}"]`).forEach(x=>x.classList.toggle(c,on));
  function openAt(g,p){load().then(()=>{if(!p)p=pOf(g);const was=!mus.hidden;mus.hidden=false;document.documentElement.style.overflow='hidden';document.documentElement.classList.add('musopen');if(!was)try{history.pushState({mus:1},'')}catch(x){}
