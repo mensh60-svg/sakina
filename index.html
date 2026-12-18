@@ -1417,7 +1417,19 @@ try{
 try{
  const autoTheme=()=>{if(S.get('theme',null))return;root.dataset.theme=isNight()?'dark':'light';try{thSync()}catch(x){}};
  autoTheme();setInterval(autoTheme,60000);
- document.getElementById('greet').innerHTML=(isNight()?'مساء الخير':'صباح الخير')+'<span class="gsub"> · أذكار وحكم وقصص تطمئن بها القلوب</span>';
+ }catch(e){reportErr(e)}
+
+/* ---------- التحية وأذكار الصباح/المساء تلقائيًا حسب الوقت (الصباح من الفجر حتى العصر) ---------- */
+try{
+ const greet=()=>{const g=document.getElementById('greet'),t=period()==='evening'?'مساء الخير':'صباح الخير';if(g.dataset.t!==t){g.dataset.t=t;g.innerHTML=t+'<span class="gsub"> · أذكار وحكم وقصص تطمئن بها القلوب</span>'}};
+ let lastP=period(),hidAt=0,manual=0;
+ const isAd=h=>h==='morning'||h==='evening';
+ const autoAd=force=>{const p=period(),h=location.hash.slice(1);if(isAd(h)&&h!==p&&(force||p!==lastP)&&Date.now()-manual>20*60000)location.replace('#'+p);lastP=p;greet()};
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href="#morning"],a[href="#evening"]');if(a&&a.id!=='navAdhkar')manual=Date.now()},true);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();return}if(hidAt&&Date.now()-hidAt>10*60000){manual=0;autoAd(true)}else greet()});
+ setInterval(()=>autoAd(false),30000);
+ greet();
+ const h0=location.hash.slice(1);if(isAd(h0)&&h0!==period())location.replace('#'+period());
 }catch(e){reportErr(e)}
 
 /* ---------- التقويم الهجري والمناسبات ---------- */
